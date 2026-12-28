@@ -3765,8 +3765,10 @@ html[dark][data-ambientlight-shorts-dark] {
     outline: 2px solid currentColor;
     outline-offset: 2px;
   }
-  .ytal-shorts-settings-button--active & {
-    background: rgba(0,0,0,.2);
+  .ytal-shorts-settings-button--active &,
+  .ytal-shorts-settings-button--active &:hover {
+    background: linear-gradient(135deg, #5b5bff 0%, #c64bff 55%, #ff6a7a 100%);
+    color: #fff;
   }
 }
 .ytal-shorts-settings-button__label {
@@ -3784,7 +3786,8 @@ html[dark] .ytal-shorts-settings-button {
     }
   }
   &.ytal-shorts-settings-button--active .ytal-shorts-settings-button__button {
-    background: rgba(255,255,255,.3);
+    background: linear-gradient(135deg, #5b5bff 0%, #c64bff 55%, #ff6a7a 100%);
+    color: #fff;
   }
 }
 
@@ -3876,14 +3879,14 @@ html[dark] .ytal-shorts-settings {
 .ytal-shorts-settings__range {
   width: 100%;
   margin: 0;
-  accent-color: #f00;
+  accent-color: #8c6bff;
   cursor: pointer;
 }
 .ytal-shorts-settings__toggle {
   width: 18px;
   height: 18px;
   margin: 0;
-  accent-color: #f00;
+  accent-color: #8c6bff;
   cursor: pointer;
 }
 .ytal-shorts-settings__segments {

@@ -28,8 +28,9 @@ const THEME_OPTIONS = [
   { value: 1, label: 'Dark' },
 ];
 
+// The brand mark: a rounded square with a play triangle cut out of it.
 const ICON_PATH =
-  'M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm0-5a1 1 0 0 1 1 1v2a1 1 0 1 1-2 0V3a1 1 0 0 1 1-1Zm0 16a1 1 0 0 1 1 1v2a1 1 0 1 1-2 0v-2a1 1 0 0 1 1-1ZM3 11h2a1 1 0 1 1 0 2H3a1 1 0 1 1 0-2Zm16 0h2a1 1 0 1 1 0 2h-2a1 1 0 1 1 0-2ZM5.64 4.22l1.42 1.42a1 1 0 0 1-1.42 1.42L4.22 5.64a1 1 0 0 1 1.42-1.42Zm11.3 11.3 1.42 1.42a1 1 0 0 1-1.42 1.42l-1.42-1.42a1 1 0 0 1 1.42-1.42ZM4.22 18.36l1.42-1.42a1 1 0 0 1 1.42 1.42l-1.42 1.42a1 1 0 0 1-1.42-1.42Zm11.3-11.3 1.42-1.42a1 1 0 0 1 1.42 1.42l-1.42 1.42a1 1 0 0 1-1.42-1.42Z';
+  'M8 3h8a5 5 0 0 1 5 5v8a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V8a5 5 0 0 1 5-5ZM9.9 9.2Q9.9 8 10.94 8.6L16.03 11.5Q16.9 12 16.03 12.5L10.94 15.4Q9.9 16 9.9 14.8Z';
 
 const svgNamespace = 'http://www.w3.org/2000/svg';
 const createIcon = () => {
@@ -41,6 +42,7 @@ const createIcon = () => {
   const path = document.createElementNS(svgNamespace, 'path');
   path.setAttribute('d', ICON_PATH);
   path.setAttribute('fill', 'currentColor');
+  path.setAttribute('fill-rule', 'evenodd');
   svg.appendChild(path);
   return svg;
 };

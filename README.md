@@ -1,3 +1,5 @@
+[![Ambient light for YouTube™ + Shorts](assets/brand/heading.png)](https://github.com/imsangjun/ambientlight_for_youtube_and_shorts#readme)
+
 > **Ambient light for YouTube™ + Shorts**: a fork of [WesselKroos/youtube-ambilight](https://github.com/WesselKroos/youtube-ambilight) that adds ambient light to YouTube Shorts, a settings panel in the Shorts action bar, automatic dark/light theme switching on Shorts, and a continuous spread size on the watch page.
 > 
 > Build: `npm install` and `npm run build:chromium --engine-strict=false`, then load the `dist` folder as an unpacked extension in `chrome://extensions`.
@@ -7,8 +9,6 @@
 <a href="https://ko-fi.com/G2G59EK8L" rel="noopener">
   <img align="right" src="https://github.com/WesselKroos/youtube-ambilight/blob/master/src/images/donate.svg?raw=true" title="Support me via a donation">
 </a>
-
-[![Ambient light for YouTube™](https://github.com/WesselKroos/youtube-ambilight/blob/master/assets/heading.png?raw=true)](https://github.com/WesselKroos/youtube-ambilight#readme)
 
 ![Preview](https://github.com/WesselKroos/chrome-youtube-ambilight/blob/master/assets/readme/screenshot-1.jpg?raw=true)
 

@@ -1,6 +1,6 @@
 # Chrome Web Store Listing — Ambient light for YouTube™ + Shorts
 
-> Last Updated: 2026-12-28
+> Last Updated: 2026-12-29
 
 ## Store Listing
 
@@ -54,13 +54,13 @@ English
 
 | Asset | Dimensions | Status | Filename |
 |-------|-----------|--------|----------|
-| Store Icon [REQUIRED] | 128×128 PNG | ✅ Ready | src/images/icon-128.png |
+| Store Icon [REQUIRED] | 128×128 PNG | ✅ Ready (new logo) | src/images/icon-128.png |
 | Screenshot 1 [REQUIRED] | 1280×800 or 640×400 | ⬜ Not created | |
 | Screenshot 2 [RECOMMENDED] | 1280×800 or 640×400 | ⬜ Not created | |
 | Screenshot 3 [RECOMMENDED] | 1280×800 or 640×400 | ⬜ Not created | |
 | Screenshot 4 | 1280×800 or 640×400 | ⬜ Not created | |
 | Screenshot 5 | 1280×800 or 640×400 | ⬜ Not created | |
-| Small Promo Tile [RECOMMENDED] | 440×280 | ⬜ Not created | |
+| Small Promo Tile [RECOMMENDED] | 440×280 | ✅ Ready | assets/brand/promo-440x280.png |
 | Marquee Promo Tile | 1400×560 | ⬜ Not created | |
 
 ### Screenshot Notes
@@ -71,6 +71,8 @@ English
 4. The ambient light settings in the video player's settings menu.
 
 Use videos you have the rights to show, or your own videos.
+
+The logo changed on 2026-12-29 (gradient square with a play triangle). The old pictures in assets/promos and assets/screenshots still show the original extension's logo, so do not upload them. The brand pictures are made by assets/brand/make_brand.py.
 
 ## Permissions Justification
 
@@ -143,6 +145,7 @@ https://github.com/imsangjun/ambientlight_for_youtube_and_shorts
 | Version | Date | Changes | Status |
 |---------|------|---------|--------|
 | 2.39.1 | 2026-12-28 | Ambient light for Shorts, Shorts settings panel, automatic theme on Shorts, continuous spread on the video page | Draft |
+| 2.39.1 | 2026-12-29 | New logo and icons, restyled settings page, new Shorts button icon | Draft |
 
 Before the first upload, choose a version number. 2.39.1 is the same as the original extension's version.
 
