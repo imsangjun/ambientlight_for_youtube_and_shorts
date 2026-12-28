@@ -1,6 +1,5 @@
 import { catchError, wrapErrorHandler } from './errors/generic';
 import {
-  getCookie,
   isEmbedPageUrl,
   isWatchPageUrl,
   on,
@@ -8,10 +7,12 @@ import {
 } from './generic';
 import { mainScript } from './messaging/content-main';
 import { storage } from './storage';
-
-const THEME_LIGHT = -1;
-const THEME_DEFAULT = 0;
-const THEME_DARK = 1;
+import {
+  prefCookieToTheme,
+  shortsThemeState,
+  THEME_DARK,
+  THEME_DEFAULT,
+} from './theme-state';
 
 export default class Theming {
   constructor(ambientlight) {
@@ -21,7 +22,12 @@ export default class Theming {
 
   initListeners() {
     // Appearance (theme) changes initiated by the YouTube menu
-    this.youtubeTheme = this.isDarkTheme() ? 1 : -1;
+    // The shorts ambient light might have changed the theme of the document
+    this.youtubeTheme = shortsThemeState.overridden
+      ? shortsThemeState.youtubeTheme
+      : this.isDarkTheme()
+        ? 1
+        : -1;
     on(
       document,
       'yt-action',
@@ -105,22 +111,7 @@ export default class Theming {
     this.initLiveChat(); // Depends on this.youtubeTheme set in initListeners
   }
 
-  prefCookieToTheme = async (cookieValue) => {
-    if (!cookieValue) {
-      cookieValue = (await getCookie('PREF'))?.value || '';
-    }
-
-    let f6 = new URLSearchParams(cookieValue)?.get('f6') || null;
-    if (f6 != null && /^[A-Fa-f0-9]+$/.test(f6)) {
-      f6 = parseInt(f6, 16);
-    }
-    f6 = f6 || 0;
-
-    if (f6 & (1 << (165 % 31))) return THEME_DARK;
-    if (f6 & (1 << (174 % 31))) return THEME_LIGHT;
-    if (matchMedia('(prefers-color-scheme: dark)').matches) return THEME_DARK;
-    return THEME_LIGHT;
-  };
+  prefCookieToTheme = prefCookieToTheme;
 
   isDarkTheme = () => document.documentElement.getAttribute('dark') != null;
 
@@ -131,6 +122,9 @@ export default class Theming {
   }
 
   shouldBeDarkTheme = (enabledAndVisible) => {
+    // The shorts ambient light decides the theme on the shorts page
+    if (shortsThemeState.active) return shortsThemeState.toDark;
+
     const enabled =
       enabledAndVisible === undefined
         ? !this.settings.enabled || this.ambientlight.isHidden
@@ -142,7 +136,10 @@ export default class Theming {
 
   shouldToggleTheme = () => {
     const toDark = this.shouldBeDarkTheme();
-    return !(this.isDarkTheme() === toDark || (toDark && !isWatchPageUrl()));
+    return !(
+      this.isDarkTheme() === toDark ||
+      (toDark && !isWatchPageUrl() && !shortsThemeState.active)
+    );
   };
 
   updateTheme = wrapErrorHandler(

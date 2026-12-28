@@ -1554,13 +1554,26 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
     return true;
   }
 
+  // The spread is divided evenly over the outer levels, so that the outermost
+  // level always ends exactly at the spread percentage. (Rounding the spread to
+  // a multiple of the edge size made the spread jump in steps of the edge size.)
+  getOuterLevels() {
+    const spread = this.settings.spread;
+    if (!(spread > 0)) return 0;
+    const edge = Math.max(0.1, this.settings.edge);
+    return Math.max(1, Math.ceil(spread / edge - 0.000001));
+  }
+
+  getScaleStep() {
+    const outerLevels = this.outerLevels ?? this.getOuterLevels();
+    if (!outerLevels || !(this.settings.spread > 0))
+      return this.settings.edge / 100;
+    return this.settings.spread / 100 / outerLevels;
+  }
+
   recreateProjectors() {
-    this.levels = Math.max(
-      2,
-      Math.round(this.settings.spread / this.settings.edge) +
-        this.innerStrength +
-        1,
-    );
+    this.outerLevels = this.getOuterLevels();
+    this.levels = Math.max(2, this.outerLevels + this.innerStrength + 1);
     if (this.projector.recreate) {
       this.projector.recreate(this.levels);
     }
@@ -2517,7 +2530,7 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
       y: 1 / projectorSize.h,
     };
 
-    const scaleStep = this.settings.edge / 100;
+    const scaleStep = this.getScaleStep();
     const scales = [];
     for (let i = 0; i < this.levels; i++) {
       const pos = i - this.innerStrength;

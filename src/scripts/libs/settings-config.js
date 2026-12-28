@@ -814,6 +814,14 @@ Click on the questionmark for more and updated information about these artifacts
     advanced: true,
   },
   {
+    name: 'enableInShorts',
+    label: 'Shorts',
+    description: 'Uses the blur, spread, brightness, contrast and saturation settings',
+    type: 'checkbox',
+    default: true,
+    new: true,
+  },
+  {
     name: 'enableInVRVideos',
     label: 'VR/360 videos',
     type: 'checkbox',

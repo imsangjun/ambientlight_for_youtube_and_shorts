@@ -1251,6 +1251,7 @@ But if this happens frequently, here are some possible causes:
               'prioritizePageLoadSpeed',
               'enableInPictureInPicture',
               'enableInEmbed',
+              'enableInShorts',
               'enableInVRVideos',
               'enableWhileDischarging',
             ].some((name) => name === setting.name)

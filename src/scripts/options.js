@@ -19,7 +19,42 @@ const updateCrashReportOptions = () => {
     crashOptions.crash && crashOptions.video;
 };
 
-const checkboxInputs = document.querySelectorAll('[type="checkbox"]');
+const shortsInput = document.querySelector('[name="enableInShorts"]');
+const shortsSetting = SettingsConfig.find(
+  (setting) => setting.name === 'enableInShorts'
+);
+const shortsStorageName = `setting-${shortsSetting.name}`;
+const updateShortsInput = (value) => {
+  shortsInput.checked = value ?? shortsSetting.default;
+};
+on(shortsInput, 'change', async () => {
+  try {
+    // The stored value is empty when a setting has its default value
+    await storage.set(
+      shortsStorageName,
+      shortsInput.checked === shortsSetting.default
+        ? undefined
+        : shortsInput.checked,
+      true
+    );
+  } catch (ex) {
+    console.error('Failed to save the shorts setting', ex);
+    shortsInput.checked = !shortsInput.checked;
+  }
+});
+(async function initShortsInput() {
+  updateShortsInput(await storage.get(shortsStorageName));
+})();
+if (chrome?.storage?.local?.onChanged) {
+  storage.addListener((changes) => {
+    if (!changes[shortsStorageName]) return;
+    updateShortsInput(changes[shortsStorageName].newValue);
+  });
+}
+
+const checkboxInputs = document.querySelectorAll(
+  '[name="video"], [name="technical"], [name="crash"]'
+);
 for (const input of checkboxInputs) {
   input.addEventListener('change', async () => {
     try {

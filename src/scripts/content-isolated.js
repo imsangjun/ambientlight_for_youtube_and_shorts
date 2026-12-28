@@ -27,6 +27,7 @@ import Ambientlight from './libs/ambientlight';
 import Settings from './libs/settings';
 import { mainScript } from './libs/messaging/content-main';
 import { isStorageIOError } from './libs/utils';
+import { loadShortsAmbientlight } from './libs/shorts-ambientlight-loader';
 
 setErrorHandler((ex) => BrowserTabErrorHandler.catchError(ex));
 
@@ -560,10 +561,21 @@ const loadAmbientlight = async () => {
   });
 };
 
+// The shorts player has its own ambient light,
+// because it has a different layout and no settings menu
+const loadShorts = wrapErrorHandler(async function loadShortsCallback() {
+  if (isEmbedPageUrl) return;
+  // Mobile player
+  if (document.querySelector('#player-control-container')) return;
+
+  window.shortsAmbientlight = await loadShortsAmbientlight();
+});
+
 const onLoad = wrapErrorHandler(async function onLoadCallback() {
   if (window.ambientlight !== undefined) return;
 
   window.ambientlight = false;
+  loadShorts();
   await loadAmbientlight();
 });
 
