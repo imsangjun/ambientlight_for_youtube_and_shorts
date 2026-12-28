@@ -1,10 +1,10 @@
 {
   "manifest_version": 3,
   "name": "Ambient light for YouTube™ + Shorts",
-  "description": "Immerse yourself in YouTube™ videos with ambient light!",
+  "description": "Immerse yourself in YouTube™ videos and Shorts with ambient light!",
   "version": "0.0.0",
-  "homepage_url": "https://github.com/WesselKroos/youtube-ambilight",
-  "author": "Wessel Kroos",
+  "homepage_url": "https://github.com/imsangjun/ambientlight_for_youtube_and_shorts",
+  "author": "imsangjun, based on Ambient light for YouTube™ by Wessel Kroos",
   "icons": {
     "16": "images/icon-16.png",
     "32": "images/icon-32.png",

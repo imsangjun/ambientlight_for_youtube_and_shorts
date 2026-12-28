@@ -1,14 +1,13 @@
 # Privacy policy
-- This extension only runs on tabs that start with the url https://www.youtube.com. The extension will only activate the ambient light effect on YouTube's /watch page
-- The only requests being sent are crash reports. (But crash reports can be turned off.) No other requests are sent to any webserver, website or api. But in case a crash occurs the report is sent to [Sentri.io](https://sentry.io) and will always be deleted after 30 days. Because the only goal of these crash reports is to fix the crash.
 
-## Crash report data
-Crash reports, and individual groups of data, can be turned off. But in case a crash report is sent it could contain:
-- The url and video ID being watched at the time of the crash
-- Anonymous technical data
-    - Browser version
-    - Operating system version
-    - Display capabilities
-    - Videoplayer state (Does not contain the video id or title)
-    - YouTube layout state (Does not contain your YouTube account data)
-- Ambient light state and error information
+This policy is for **Ambient light for YouTube™ + Shorts**, a fork of [Ambient light for YouTube™](https://github.com/WesselKroos/youtube-ambilight) by Wessel Kroos.
+
+- The extension only runs on tabs whose url starts with https://www.youtube.com. It shows the ambient light on YouTube's video pages (/watch) and on YouTube Shorts (/shorts).
+- The video frames are only read to draw the ambient light on your own screen. They are never stored or sent anywhere.
+- Your settings are saved in your browser's local extension storage. They are not sent to any server.
+- The only request the extension makes is to YouTube itself: it can load the preview thumbnails of the video you are watching, to detect videos that are a still image. Nothing about you is sent with it. No requests are sent to any other webserver, website or api.
+
+## Crash reports
+The original extension can send crash reports to [Sentry.io](https://sentry.io). In this fork no crash report address is configured, so crash reports are never sent, even when the crash report options are checked.
+
+If a crash report address is ever configured, this policy will be updated first. A crash report would then contain only the data that is checked in the crash report options, and it would be deleted after 30 days.
