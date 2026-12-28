@@ -1,0 +1,10 @@
+{
+  "appName": {
+    "message": "Aura Play",
+    "description": "The name of the extension"
+  },
+  "appDescription": {
+    "message": "A soft glow around YouTube videos and Shorts that follows the colors on screen.",
+    "description": "The short description in the store and on the extensions page"
+  }
+}

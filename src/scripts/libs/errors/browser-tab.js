@@ -1,3 +1,4 @@
+import { t } from '../i18n';
 import {
   isEmbedPageUrl,
   mediaErrorToString,
@@ -57,7 +58,10 @@ export default class BrowserTab {
       if (ex?.message?.includes?.('Out of memory at ImageData creation')) {
         if (settings) {
           settings.setWarning(
-            `Failed to display the ambient light or detect black bars because your graphics card is out of memory. Free your card's memory and refresh the webpage to try it again. \n\nDetailed error message: ${ex.message}`,
+            t(
+              `Your graphics card is out of memory, so Aura Play cannot show the glow or find black bars. Free up graphics memory and reload the page to try again.\n\nError: ${ex.message}`,
+              `그래픽카드 메모리가 부족해서 Aura Play가 빛을 내거나 검은 막대를 찾지 못합니다. 그래픽 메모리를 비운 뒤 페이지를 새로고침하세요.\n\n오류: ${ex.message}`,
+            ),
           );
         }
         return;

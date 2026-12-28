@@ -1,3 +1,4 @@
+import { t } from './i18n';
 import {
   on,
   off,
@@ -600,7 +601,10 @@ export default class Ambientlight {
       },
       encrypted: () => {
         this.settings.setWarning(
-          'Unable to display an ambient light because YouTube has applied DRM protection to this video',
+          t(
+            'Aura Play cannot glow around this video because YouTube protects it with DRM',
+            'YouTube가 DRM으로 보호하는 영상이라 Aura Play가 빛을 낼 수 없습니다',
+          ),
           true,
           true,
           'encrypted',
@@ -1696,7 +1700,7 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
   initVR = () => {
     if (getBrowser() === 'Firefox') {
       this.settings.setWarning(
-        'Ambient light does not support VR videos',
+        t('Aura Play does not work with VR videos', 'Aura Play는 VR 영상에서 작동하지 않습니다'),
         false,
         false,
       );
@@ -2130,7 +2134,10 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
         }
         this.videoContainerElemMissingWarning = true;
         this.settings.setWarning(
-          'Unable to sync the video with the ambient light. The html5-video-container element does not exist on the page. This is likely due to a update of the YouTube design. This will probably soon be fixed in a new version.',
+          t(
+            'Aura Play cannot line the video up with the light, because YouTube changed its page. A new version of Aura Play should fix this soon.',
+            'YouTube 페이지 구조가 바뀌어서 Aura Play가 영상과 빛을 맞추지 못합니다. 곧 새 버전에서 고칠 예정입니다.',
+          ),
         );
       }
     } else if (
@@ -2956,11 +2963,17 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
   setDrawWarning = (ex) => {
     const message =
       ex.name === 'SecurityError'
-        ? 'A refresh could help, but it is most likely that your browser does not allow the ambient light to read the video pixels of this specific YouTube video. You can probably watch other YouTube videos without this problem.'
-        : `A refresh of the page might help. If not, there could be a specific problem with this YouTube video. Or searching the error message below might help.\n\nError: ${ex.name}\nReason: ${ex.message}`;
+        ? t(
+            'Reloading may help. Most likely your browser does not let Aura Play read the picture of this video. Other videos should work.',
+            '새로고침하면 나아질 수 있습니다. 대부분은 브라우저가 이 영상의 화면을 Aura Play가 읽지 못하게 막은 경우입니다. 다른 영상은 괜찮을 겁니다.',
+          )
+        : t(
+            `Reloading the page may help. If not, the problem may be with this video. Searching for the error below may also help.\n\nError: ${ex.name}\nReason: ${ex.message}`,
+            `페이지를 새로고침해 보세요. 그래도 안 되면 이 영상의 문제일 수 있습니다. 아래 오류를 검색해 보는 것도 도움이 됩니다.\n\n오류: ${ex.name}\n이유: ${ex.message}`,
+          );
 
     this.settings.setWarning(
-      `Failed to display the ambient light\n\n${message}`,
+      t(`Aura Play could not show the glow\n\n${message}`, `Aura Play가 빛을 표시하지 못했습니다\n\n${message}`),
     );
   };
 
@@ -3888,7 +3901,10 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
       this.battery.addEventListener('chargingchange', this.chargingListener);
     } catch (ex) {
       this.settings.setWarning(
-        `Failed to detect your battery charging status to disable the ambient light while charging.\n\n${ex.name} ${ex.message}`,
+        t(
+          `Aura Play could not check whether your device is charging, so the "On battery power" setting does not work.\n\n${ex.name} ${ex.message}`,
+          `기기가 충전 중인지 확인하지 못해 "배터리 사용 중" 설정이 작동하지 않습니다.\n\n${ex.name} ${ex.message}`,
+        ),
       );
     }
   });

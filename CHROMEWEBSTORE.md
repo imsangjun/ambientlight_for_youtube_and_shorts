@@ -1,4 +1,4 @@
-# Chrome Web Store Listing — Ambient light for YouTube™ + Shorts
+# Chrome Web Store Listing — Aura Play
 
 > Last Updated: 2026-12-29
 
@@ -6,37 +6,66 @@
 
 **Extension Name** [REQUIRED]
 
-Ambient light for YouTube™ + Shorts
+Aura Play
 
-> Review risk: the name contains the YouTube trademark. The original extension is listed with it, but the review team can still ask for a name without it.
+The name comes from `_locales/*/messages.json` (`appName`). It has no trademark in it.
 
 **Short Description** [REQUIRED]
 
-Immerse yourself in YouTube™ videos and Shorts with ambient light!
+English: A soft glow around YouTube videos and Shorts that follows the colors on screen.
+
+Korean: 화면 색을 따라 YouTube 영상과 Shorts 주변에 은은한 빛을 번지게 합니다.
+
+(From `appDescription` in `_locales/en` and `_locales/ko`. Both are under 132 characters.)
 
 **Detailed Description** [REQUIRED]
 
-Fills the space around YouTube videos and Shorts with a soft glow in the colors of the video, like an ambient light behind your TV.
+English:
 
-Features:
-Ambient light around videos on the YouTube video page and in fullscreen
-Ambient light around YouTube Shorts
-An "Ambient" button in the Shorts buttons, next to like and share, to change the light while you watch
-Change the spread, blur, fade, brightness, contrast and saturation of the light
-Switch YouTube to the dark or light theme automatically while the light is shown
-Settings are shared between the video page and Shorts
+Aura Play fills the dark space around YouTube videos and Shorts with a soft glow in the colors of the video, like a light behind your TV.
 
-How to use:
-1. Open a video or a Short on YouTube. The ambient light appears around it.
-2. On a video page, click the ambient light button in the video player's controls to change the light.
-3. On Shorts, click the "Ambient" button below the share button.
-4. Click the extension icon to turn the light on or off for Shorts.
+What you get:
+- A glow around videos on the video page, in theater mode and in full screen
+- A glow around YouTube Shorts
+- An "Aura" button next to like and share on Shorts, to change the glow while you watch
+- Control over spread, blur, fade, brightness, contrast and saturation
+- Optional removal of black bars, with the video zoomed into the free space
+- Automatic dark or light YouTube theme while the glow is on
+- Menus in Korean or English, following your browser language
 
-Privacy:
-The extension only runs on youtube.com. Video frames are only used to draw the light on your screen and are never stored or sent anywhere. Settings stay in your browser.
+How to use it:
+1. Open a video or a Short on YouTube. The glow appears around it.
+2. On a video page, click the Aura Play gear button in the player controls to see every setting.
+3. On a Short, click the "Aura" button below the share button.
+4. Click the Aura Play icon in the toolbar to turn the glow on or off for Shorts and to back up your settings.
 
-Based on Ambient light for YouTube™ by Wessel Kroos (MIT license).
-Support and source code: https://github.com/imsangjun/ambientlight_for_youtube_and_shorts
+Privacy: Aura Play only runs on youtube.com. The video picture is only used inside your browser to draw the glow, and is never saved or sent anywhere. Your settings stay in your browser.
+
+Aura Play is open source (MIT License) and built on youtube-ambilight by Wessel Kroos. It is not made or endorsed by Google or YouTube.
+Source code and support: https://github.com/imsangjun/ambientlight_for_youtube_and_shorts
+
+Korean:
+
+Aura Play는 YouTube 영상과 Shorts 주변의 어두운 공간을 영상 색을 닮은 은은한 빛으로 채웁니다. TV 뒤에 조명을 켠 것처럼 보입니다.
+
+기능:
+- 영상 페이지, 극장 모드, 전체 화면에서 영상 주변에 빛이 번집니다
+- YouTube Shorts 주변에도 빛이 번집니다
+- Shorts의 좋아요·공유 옆 "Aura" 버튼으로 보면서 바로 빛을 조절합니다
+- 퍼짐, 흐림, 페이드, 밝기, 대비, 채도를 조절할 수 있습니다
+- 원하면 검은 막대를 지우고 그만큼 영상을 확대합니다
+- 빛이 켜져 있는 동안 YouTube를 다크·라이트 테마로 바꿔 줍니다
+- 브라우저 언어에 따라 메뉴가 한국어나 영어로 나옵니다
+
+사용 방법:
+1. YouTube에서 영상이나 Shorts를 엽니다. 주변에 빛이 번집니다.
+2. 영상 페이지에서는 플레이어 컨트롤의 Aura Play 톱니바퀴 버튼을 누르면 모든 설정이 나옵니다.
+3. Shorts에서는 공유 버튼 아래의 "Aura" 버튼을 누릅니다.
+4. 툴바의 Aura Play 아이콘을 누르면 Shorts의 빛을 켜고 끄거나 설정을 백업할 수 있습니다.
+
+개인정보: Aura Play는 youtube.com에서만 작동합니다. 영상 화면은 브라우저 안에서 빛을 그리는 데만 쓰이고 저장하거나 보내지 않습니다. 설정은 브라우저에만 저장됩니다.
+
+Aura Play는 MIT 라이선스 오픈소스로, Wessel Kroos의 youtube-ambilight를 바탕으로 만들었습니다. Google이나 YouTube가 만들거나 보증하지 않습니다.
 
 **Category** [REQUIRED]
 
@@ -44,11 +73,11 @@ Fun
 
 **Single Purpose** [REQUIRED]
 
-Shows an ambient light in the colors of the video around YouTube videos and Shorts.
+Draws a glow in the colors of the video around YouTube videos and Shorts.
 
 **Primary Language** [REQUIRED]
 
-English
+English (with a Korean translation)
 
 ## Graphics & Assets
 
@@ -65,21 +94,21 @@ English
 
 ### Screenshot Notes
 
-1. A video page with the ambient light around the player.
-2. A Short with the ambient light around it, in the light theme.
-3. A Short with the "Ambient" settings panel open.
-4. The ambient light settings in the video player's settings menu.
+1. A video page with the Aura Play glow around the player.
+2. A Short with the glow around it and the "Aura" panel open, in the light theme.
+3. The Aura Play menu in the video player with the advanced settings shown.
+4. The Aura Play settings menu in the video player, in Korean.
 
 Use videos you have the rights to show, or your own videos.
 
-The logo changed on 2026-12-29 (gradient square with a play triangle). The old pictures in assets/promos and assets/screenshots still show the original extension's logo, so do not upload them. The brand pictures are made by assets/brand/make_brand.py.
+The pictures in assets/promos and assets/screenshots belong to the original extension and show its name and logo, so do not upload them. Take new screenshots of Aura Play. The brand pictures are made by assets/brand/make_brand.py.
 
 ## Permissions Justification
 
 | Permission | Type | Justification |
 |------------|------|---------------|
-| storage | permissions | Saves the ambient light settings (spread, blur, brightness, theme, on/off for videos and Shorts) so they are kept between visits and shared between the video page and Shorts. |
-| https://www.youtube.com/* | content_scripts matches | Draws the ambient light around the video on YouTube video pages, embedded YouTube players and Shorts, and adds the ambient light settings to the YouTube player and the Shorts buttons. The extension runs on no other site. |
+| storage | permissions | Saves the Aura Play settings (spread, blur, brightness, theme, on/off for videos and Shorts) so they are kept between visits and shared between the video page and Shorts. |
+| https://www.youtube.com/* | content_scripts matches | Draws the glow around the video on YouTube video pages, embedded YouTube players and Shorts, and adds the Aura Play settings to the YouTube player and the Shorts buttons. The extension runs on no other site. |
 
 The manifest has no `host_permissions` entry: the content scripts only declare matches for youtube.com.
 
@@ -102,9 +131,9 @@ The manifest has no `host_permissions` entry: the content scripts only declare m
 | Website content | No | No | Video frames are only read on the device to draw the light | No |
 
 Notes for the disclosure form:
-- Crash reports: the code can send crash reports to Sentry.io, but this fork is built without a crash report address (`SENTRY_DSN` is empty in `.env`), so nothing is sent. The settings page then hides the crash report options and says that no crash reports are sent. If an address is ever configured, crash reports (url and video ID, browser and display information) must be disclosed here and in the privacy policy first.
+- Crash reports: the code can send crash reports to Sentry.io, but Aura Play is built without a crash report address (`SENTRY_DSN` is empty in `.env`), so nothing is sent. The settings page then hides the crash report options and says that no crash reports are sent. If an address is ever configured, crash reports (url and video ID, browser and display information) must be disclosed here and in the privacy policy first.
 - The only network request is to YouTube itself, to load the preview thumbnails of the current video for still image detection.
-- "Export to cloud" on the settings page saves the ambient light settings in the browser account (Chrome sync storage). This only happens when the user clicks the button, and contains only the extension's own settings. It is described in the privacy policy.
+- "Save to account" on the settings page saves the Aura Play settings in the browser account (Chrome sync storage). This only happens when the user clicks the button, and contains only the extension's own settings. It is described in the privacy policy.
 
 ### Data Use Certification
 - [x] Data is NOT sold to third parties
@@ -144,17 +173,14 @@ https://github.com/imsangjun/ambientlight_for_youtube_and_shorts
 
 | Version | Date | Changes | Status |
 |---------|------|---------|--------|
-| 2.39.1 | 2026-12-28 | Ambient light for Shorts, Shorts settings panel, automatic theme on Shorts, continuous spread on the video page | Draft |
-| 2.39.1 | 2026-12-29 | New logo and icons, restyled settings page, new Shorts button icon | Draft |
-
-Before the first upload, choose a version number. 2.39.1 is the same as the original extension's version.
+| 1.0.0 | 2026-12-29 | First version of Aura Play: glow around videos and Shorts, Aura button on Shorts, automatic theme on Shorts, smooth spread, Korean and English menus, own name and logo | Draft |
 
 ## Review Notes
 
 ### Known Issues / Limitations
 
-- If the original "Ambient light for YouTube™" extension is installed and enabled too, both draw an ambient light on video pages. Users should turn one of them off.
-- `browser_specific_settings.gecko.id` is the original extension's Firefox id. Change it before publishing on Firefox.
+- If another ambient light extension for YouTube, such as "Ambient light for YouTube™", is enabled too, both draw a glow and their page elements can clash, because Aura Play still uses the same internal element names. Users should turn the other one off.
+- The GitHub repository is still named ambientlight_for_youtube_and_shorts. Renaming it changes every link in the extension and in this file.
 
 ### Rejection History
 

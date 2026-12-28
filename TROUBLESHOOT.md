@@ -1,25 +1,23 @@
-<a href="https://ko-fi.com/G2G59EK8L" rel="noopener">
-  <img align="right" src="https://github.com/WesselKroos/youtube-ambilight/blob/master/src/images/donate.svg?raw=true" title="Support me via a donation">
-</a>
+# Aura Play performance guide
+This guide helps Aura Play run smoothly and use less CPU and GPU.
+First set the Aura Play settings below, then check your browser settings.
 
-# Optimizing or troubleshooting performance problems
-This is a performance guide that helps you get the best performance (and reduced CPU and GPU usage) in your browser.
-The best way to debug troubleshoot problems is to first set the Ambient light extension settings to their optimal values and then start to optimize your browser settings.
+> 한국어: 아래 설정 이름은 메뉴가 한국어일 때 괄호 안의 이름으로 보입니다.
 
 ## But first, check these things:
-  1. Before you might waste your time on tweaking all these settings, make sure that other extensions are not interfering with the loadtime and synchronisation between the video and ambient light. So make sure to test if any other extension are causing performance problems. \
+  1. Before you might waste your time on tweaking all these settings, make sure that other extensions are not slowing down the page or the sync between the video and the glow. So make sure to test if any other extension are causing performance problems. \
     \
      You can do this by temporarely disabling other extensions. \
-     Tip: If you have not allowed (m)any extensions in incognito windows, it might be faster to only allow the Ambient light extension in incognito windows and temporarely test it in an incognito window. Because extensions are by default disabled in incognito mode. \
+     Tip: If you have not allowed (m)any extensions in incognito windows, it might be faster to only allow Aura Play in incognito windows and temporarely test it in an incognito window. Because extensions are by default disabled in incognito mode. \
     \
     Alternatively you could also profile the performance via the devtools of your browser. A step by step instruction for Firefox can be found in [this issue, were 2 other extensions were the cause of performance problems](https://github.com/WesselKroos/youtube-ambilight/issues/288#issuecomment-2971333406).
 
-  2. Make sure you are on a device with an integrated or dedicated graphics card. The ambient light effect won't run well on a device without hardware acceleration.
+  2. Make sure you are on a device with an integrated or dedicated graphics card. The glow won't run well on a device without hardware acceleration.
 
   3. Because issues can suddenly appear when a browser has been updated to a new version or a graphics card has been updated to a new driver version, make sure that you aren't suffering from any known issues listed at: [Known issues and solutions](#known-issues-and-solutions)
 
 ### Index
-- [Ambient light extension settings](#ambient-light-extension-settings)
+- [Aura Play settings](#aura-play-settings)
 - [Browser settings: Chrome / Edge / Opera / Vivaldi (Chromium browsers)](#chrome--edge--opera--vivaldi-chromium-browsers)
 - [Browser settings: Firefox](#firefox)
 - [Known issues and solutions](#known-issues-and-solutions)
@@ -27,37 +25,35 @@ The best way to debug troubleshoot problems is to first set the Ambient light ex
 
 ---
 
-# Ambient light extension settings
+# Aura Play settings
 ### Quick steps
-A quick guide to get the best settings for performance:
-
-1. Click on the `Reset all settings` arrow in the top right of the ambient light menu and then change these settings:
-    - Quality > Limit framerate (per second): `30 fps` _(This reduces GPU usage in case you are watching a 60 fps video)_
-    - Quality > WebGL renderer (uses less power): `On` _(If not available you need to turn on WebGL in the browser)_
-    - Quality > WebGL resolution: `25%`
+1. Click the `Reset all settings` arrow at the top right of the Aura Play menu (모든 설정 초기화), then change these settings:
+    - Quality & performance > Max frames per second (초당 최대 프레임): `30 fps` _(uses less GPU on 60 fps videos)_
+    - Quality & performance > WebGL renderer (saves power) (WebGL 렌더러): `On` _(if it is missing, turn on WebGL in your browser)_
+    - Quality & performance > Light resolution (빛 해상도): `25%`
 
 ### Manual steps
-But in case you don't want to reset all your current settings, here is a complete list of optimal settings that you can use to start from. From then on you can gradually turn up individual settings to test the limits of your device:
+If you don't want to reset everything, start from these values and raise them one at a time to find what your device can handle:
 
-- Settings:
-  - Advanced: `On`
-- Quality
-  - Synchronization: `Video framerate` __(in Firefox: `Decoded framerate`)__
-  - Limit framerate (per second): `30 fps` _(This reduces GPU usage in case you are watching a 60 fps video)_
-  - WebGL renderer (uses less power): `On` _(If not available you need to turn on WebGL in the browser)_
-  - WebGL resolution: `25%`
-  - Sync video with ambient light: `Off`
-  - Smooth motion (frame blending): `Off`
-- Page content
-  - Shadow only on text and buttons: `On`
-- Video
-  - Shadow size: `0%`
-- Black bars
-  - Remove black bars: `Off`
-  - Remove black sidebars: `Off`
-- Ambient light
-  - Blur: `30% or lower`
-  - Spread: `30% or lower`
+- Settings (설정)
+  - Show advanced settings (고급 설정 표시): `On`
+- Quality & performance (품질과 성능)
+  - Frame sync (프레임 동기화): `Video frames` _(in Firefox: `Decoded frames`)_
+  - Max frames per second (초당 최대 프레임): `30 fps` _(uses less GPU on 60 fps videos)_
+  - WebGL renderer (saves power) (WebGL 렌더러): `On` _(if it is missing, turn on WebGL in your browser)_
+  - Light resolution (빛 해상도): `25%`
+  - Keep video in step with the light (영상과 빛 맞추기): `Off`
+  - Smooth motion (frame blending) (부드러운 움직임): `Off`
+- Page content (페이지 내용)
+  - Shadows only on text and buttons (글자와 버튼에만 그림자): `On`
+- Video (영상)
+  - Shadow size (그림자 크기): `0%`
+- Black and colored bars (검은 막대·색 막대)
+  - Remove top and bottom black bars (위아래 검은 막대 제거): `Off`
+  - Remove side black bars (좌우 검은 막대 제거): `Off`
+- Glow (빛 번짐)
+  - Blur (흐림): `30% or lower`
+  - Spread (퍼짐): `30% or lower`
 
 ---
 
@@ -212,19 +208,19 @@ Make sure to leave your CPU and GPU configuration in this Chromium bug report so
 ## 3. NVidia RTX Video Super Resolution (VSR) / NVidia RTX Video HDR does not work
 
    __To enable support for NVidia RTX Video follow these steps:__
-   1. Open the Ambient light settings
-   2. Enable the setting: `Advanced`
-   3. Disable the setting: `Video > Video artifacts workaround`
-   4. Choose one of the following 2 steps:
-      - Set this setting to `0%`: `Video > Debanding`
-      - Set this setting to `LCD (normal)`: `Quality > Optimized debanding for` \
-      (Because a combination of `OLED (overlay)` with `Video > debanding` is incompatible with NVidia RTX VSR)
-   5. [Optional] Re-disable the setting: Advanced
+   1. Open the Aura Play menu in the video player
+   2. Turn on: `Settings > Show advanced settings`
+   3. Turn off: `Video > Fix video glitches`
+   4. Do one of these:
+      - Set `Video > Debanding (grain)` to `0%`
+      - Set `Quality & performance > Debanding for screen type` to `LCD (normal)` \
+      (`OLED (overlay)` together with `Video > Debanding (grain)` does not work with NVidia RTX VSR)
+   5. Optional: turn `Show advanced settings` off again
 
 > ⚠️ Firefox always disables RTX VSR/HDR when any black bars are removed from the video. Because any transformation on a video disables Window's Multi-Plane Overlay feature.
 
 > ⚠️ NVidia RTX Video requires Window's Multi-Plane Overlay feature. But this feature causes artifacts on some devices. \
-> If you experience artifacts you can prevent these by enabling the `Video > Video artifacts workaround` setting. This will disable Window's Multi-Pane Overlay feature.
+> If you experience artifacts you can prevent these by turning on `Video > Fix video glitches`. This will disable Window's Multi-Pane Overlay feature.
 > 
 > For more info about the possible artifacts you could encounter, visit these reported issues:
 > - [Chromium: Occasionally checkered artifacts when using drawImage directly in the video.requestVideoFrameCallback callback](https://bugs.chromium.org/p/chromium/issues/detail?id=1155285)
@@ -237,4 +233,4 @@ Make sure to leave your CPU and GPU configuration in this Chromium bug report so
 If the above steps did not work you can report bugs or ask for help via these links:
 - Firefox: [Enter a Firefox bug](https://bugzilla.mozilla.org/enter_bug.cgi)
 - Chrome / Edge / Opera / Vivaldi (Chromium browsers): [Report a Chromium bug](https://bugs.chromium.org/p/chromium/issues/wizard)
-- Ambient light for YouTube™: [Request troubleshooting assistance](https://github.com/WesselKroos/youtube-ambilight/issues/new?assignees=WesselKroos&labels=S%3A+Todo%2C+T%3A+Question&template=performance_issue.md)
+- Aura Play: [Ask for help](https://github.com/imsangjun/ambientlight_for_youtube_and_shorts/issues/new)

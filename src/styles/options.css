@@ -301,3 +301,11 @@ p > button:not(.expandable__toggle):first-of-type:not([disabled]) {
 p > button:not(.expandable__toggle):first-of-type:not([disabled]):hover {
   filter: brightness(1.08);
 }
+
+.credits {
+  margin-top: 22px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 12px;
+}

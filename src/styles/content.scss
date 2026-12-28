@@ -1884,19 +1884,19 @@ html[data-ambientlight-enabled] {
     right: 5px;
     height: 9px;
     width: 13px;
-    background: #007cc3;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25' viewBox='0 0 13 9'%3E%3Cg transform='translate(1.5, 0.5)'%3E%3Cpath d='M2.5 1.5v1h2v-1h-2m4 0v5h3v-1h-2v-4h-1m-5 1v4h1v-1h2v1h1v-4h-1v2h-2v-2h-1' fill='%23fff' /%3E%3Cpath d='M2.5 3v.5h2v-1h-2V3m0 2.5v1h2v-1h-2m-1 1v1h1v-1h-1m3 .5v.5h1v-1h-1V7m2-.5v1h3v-1h-3' fill-opacity='0.6471' fill='%23000' /%3E%3C/g%3E%3C/svg%3E");
+    background: linear-gradient(135deg, #5b5bff 0%, #c64bff 55%, #ff6a7a 100%);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25' viewBox='0 0 13 9'%3E%3Cpath d='M5 2v5l4-2.5z' fill='%23fff'/%3E%3C/svg%3E"), linear-gradient(135deg, #5b5bff 0%, #c64bff 55%, #ff6a7a 100%);
     border-radius: 1px;
     line-height: normal;
   }
   .ytp-big-mode & {
     &::after {
-      content: 'AL';
+      content: 'AP';
       top: 15px;
       right: 6px;
       height: auto;
       width: auto;
-      background-image: none;
+      background-image: linear-gradient(135deg, #5b5bff 0%, #c64bff 55%, #ff6a7a 100%);
       padding: 2px 3px;
       border-radius: 1.5px;
       font-family: Verdana,sans-serif;
@@ -2018,7 +2018,7 @@ html[data-ambientlight-enabled] {
   .ytpa-feedback-link__text {
     display: block;
     padding: 10px 15px;
-    color: #008cff;
+    color: #9b85ff;
     font-weight: bold;
     font-size: 11px;
     &:hover,
@@ -2250,7 +2250,7 @@ html[data-ambientlight-enabled] {
       }
     }
     &:focus-visible {
-      outline: 2px solid #008cff;
+      outline: 2px solid #9b85ff;
       outline-offset: -2px;
     }
     &.is-collapsed {
@@ -2523,7 +2523,7 @@ html[data-ambientlight-enabled] {
     &,
     &:hover,
     &:focus-visible {
-      background: #007cc3 !important;
+      background: #7c5cff !important;
     }
 
     &::before {
@@ -2695,7 +2695,7 @@ html[data-ambientlight-enabled] {
         color: #fff;
       }
       &::selection {
-        background: #007cc3;
+        background: #7c5cff;
         color: #fff;
       }
     }
@@ -2743,7 +2743,7 @@ html[data-ambientlight-enabled] {
   .ytp-menuitem {
     &.is-controlled-by-setting {
       &::before {
-        content: url('data:image/svg+xml;charset=UTF-8,<svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 612 612" style="enable-background:new 0 0 612 612;" xml:space="preserve" fill="%23007cc3"> <g> <path d="M286.363,607.148l195.851-325.636c7.954-13.225-1.571-30.069-17.003-30.069H334.436L479.335,30.732 C487.998,17.537,478.532,0,462.748,0H237.426c-8.806,0-16.558,5.804-19.039,14.253l-90.655,308.81 c-3.73,12.706,5.796,25.431,19.039,25.431h176.915l-55.512,251.4C265.75,610.872,280.57,616.781,286.363,607.148z"/> </g> </svg>');
+        content: url('data:image/svg+xml;charset=UTF-8,<svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 612 612" style="enable-background:new 0 0 612 612;" xml:space="preserve" fill="%237c5cff"> <g> <path d="M286.363,607.148l195.851-325.636c7.954-13.225-1.571-30.069-17.003-30.069H334.436L479.335,30.732 C487.998,17.537,478.532,0,462.748,0H237.426c-8.806,0-16.558,5.804-19.039,14.253l-90.655,308.81 c-3.73,12.706,5.796,25.431,19.039,25.431h176.915l-55.512,251.4C265.75,610.872,280.57,616.781,286.363,607.148z"/> </g> </svg>');
         position: absolute;
         z-index: 2;
         right: 0;
@@ -2813,7 +2813,7 @@ html[data-ambientlight-enabled] {
 
   .ytp-menuitem {
     &[role="menuitemcheckbox"]:focus-visible {
-      outline: 2px solid #008cff;
+      outline: 2px solid #9b85ff;
       outline-offset: -2px;
     }
 
@@ -2830,7 +2830,7 @@ html[data-ambientlight-enabled] {
     margin: 3px 0;
   }
   .ytp-menuitem[aria-checked="true"] .ytp-menuitem-toggle-checkbox {
-    background-color: #007cc3 !important;
+    background-color: #7c5cff !important;
   }
   .ytp-menuitem[aria-disabled="true"] .ytp-menuitem-toggle-checkbox {
     background-color: #333 !important;
@@ -2875,7 +2875,7 @@ html[data-ambientlight-enabled] {
       }
       
       &:focus-visible {
-        outline: 2px solid #008cff;
+        outline: 2px solid #9b85ff;
         outline-offset: -2px;
       }
 
@@ -2946,14 +2946,14 @@ html[data-ambientlight-enabled] {
 
           $shadow: 0 1px 5px 0 rgba(0,0,0,0.6);
           @for $i from 1 through 160 {
-            $shadow: #{$shadow}, #{(-2 * $i)}px 0 0px -5px #007cc3;
+            $shadow: #{$shadow}, #{(-2 * $i)}px 0 0px -5px #7c5cff;
           }
           box-shadow: $shadow;
   
           .ytp-big-mode & {
             $shadow: 0 1px 5px 0 rgba(0,0,0,0.6);
             @for $i from 1 through 220 {
-              $shadow: #{$shadow}, #{(-2 * $i)}px 0 0px -8px #007cc3;
+              $shadow: #{$shadow}, #{(-2 * $i)}px 0 0px -8px #7c5cff;
             }
             box-shadow: $shadow;
           }

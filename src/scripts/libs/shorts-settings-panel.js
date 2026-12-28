@@ -1,6 +1,7 @@
 import { wrapErrorHandler } from './errors/generic';
 import { on } from './generic';
 import SettingsConfig from './settings-config';
+import { t, APP_NAME } from './i18n';
 import { isShortsPageUrl } from './shorts-ambientlight';
 
 // A settings button in the action bar next to the active short (like, comment, share...)
@@ -23,9 +24,9 @@ const SLIDERS = [
   'saturation',
 ];
 const THEME_OPTIONS = [
-  { value: -1, label: 'Light' },
-  { value: 0, label: 'Default' },
-  { value: 1, label: 'Dark' },
+  { value: -1, label: t('Light', '라이트') },
+  { value: 0, label: t('Default', '기본') },
+  { value: 1, label: t('Dark', '다크') },
 ];
 
 // The brand mark: a rounded square with a play triangle cut out of it.
@@ -148,14 +149,14 @@ export default class ShortsSettingsPanel {
     const buttonElem = createElem('div', 'ytal-shorts-settings-button');
     const button = createElem('button', 'ytal-shorts-settings-button__button');
     button.type = 'button';
-    button.setAttribute('aria-label', 'Ambient light settings');
+    button.setAttribute('aria-label', t('Aura Play settings', 'Aura Play 설정'));
     button.setAttribute('aria-haspopup', 'dialog');
     button.setAttribute('aria-expanded', 'false');
-    button.title = 'Ambient light settings';
+    button.title = t('Aura Play settings', 'Aura Play 설정');
     button.appendChild(createIcon());
     buttonElem.appendChild(button);
     buttonElem.appendChild(
-      createElem('span', 'ytal-shorts-settings-button__label', 'Ambient'),
+      createElem('span', 'ytal-shorts-settings-button__label', 'Aura'),
     );
     on(
       button,
@@ -178,11 +179,14 @@ export default class ShortsSettingsPanel {
   createPanel() {
     const panel = createElem('div', 'ytal-shorts-settings');
     panel.setAttribute('role', 'dialog');
-    panel.setAttribute('aria-label', 'Ambient light settings for Shorts');
+    panel.setAttribute(
+      'aria-label',
+      t('Aura Play settings for Shorts', 'Shorts용 Aura Play 설정'),
+    );
 
     const header = createElem('div', 'ytal-shorts-settings__header');
     header.appendChild(
-      createElem('div', 'ytal-shorts-settings__title', 'Ambient light'),
+      createElem('div', 'ytal-shorts-settings__title', APP_NAME),
     );
     const closeButton = createElem(
       'button',
@@ -190,7 +194,7 @@ export default class ShortsSettingsPanel {
       '×',
     );
     closeButton.type = 'button';
-    closeButton.setAttribute('aria-label', 'Close');
+    closeButton.setAttribute('aria-label', t('Close', '닫기'));
     on(closeButton, 'click', () => this.close(), undefined, true);
     header.appendChild(closeButton);
     panel.appendChild(header);
@@ -201,7 +205,11 @@ export default class ShortsSettingsPanel {
       'ytal-shorts-settings__row ytal-shorts-settings__row--toggle',
     );
     toggleRow.appendChild(
-      createElem('span', 'ytal-shorts-settings__label', 'Show in Shorts'),
+      createElem(
+        'span',
+        'ytal-shorts-settings__label',
+        t('Glow around Shorts', 'Shorts에 빛 번짐 켜기'),
+      ),
     );
     const toggle = createElem('input', 'ytal-shorts-settings__toggle');
     toggle.type = 'checkbox';
@@ -219,7 +227,10 @@ export default class ShortsSettingsPanel {
     this.disabledNotice = createElem(
       'div',
       'ytal-shorts-settings__notice',
-      'The ambient light is turned off in the settings of the video player on the watch page.',
+      t(
+        'Aura Play is turned off in the video player settings on the video page.',
+        '영상 페이지의 플레이어 설정에서 Aura Play가 꺼져 있습니다.',
+      ),
     );
     panel.appendChild(this.disabledNotice);
 
@@ -272,7 +283,7 @@ export default class ShortsSettingsPanel {
       createElem(
         'span',
         'ytal-shorts-settings__label',
-        themeConfig?.label ?? 'Appearance (theme)',
+        themeConfig?.label ?? t('Page theme', '페이지 테마'),
       ),
     );
     const themeGroup = createElem('div', 'ytal-shorts-settings__segments');
@@ -297,7 +308,7 @@ export default class ShortsSettingsPanel {
     const resetButton = createElem(
       'button',
       'ytal-shorts-settings__reset',
-      'Reset',
+      t('Reset', '초기화'),
     );
     resetButton.type = 'button';
     on(resetButton, 'click', () => this.reset(), undefined, true);
@@ -305,7 +316,10 @@ export default class ShortsSettingsPanel {
       createElem(
         'span',
         'ytal-shorts-settings__hint',
-        'Shared with the watch page. Double click a slider to reset it.',
+        t(
+          'Same settings as on the video page. Double-click a slider to reset it.',
+          '영상 페이지와 같은 설정을 씁니다. 슬라이더를 두 번 누르면 초기화됩니다.',
+        ),
       ),
     );
     footer.appendChild(resetButton);

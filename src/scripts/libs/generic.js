@@ -1,3 +1,4 @@
+import { t, APP_NAME } from './i18n';
 import {
   appendErrorStack,
   catchError,
@@ -442,10 +443,10 @@ export const setWarning = (text) => {
 
     const titleElem = document.createElement('div');
     titleElem.style.fontWeight = 'bold';
-    titleElem.style.color = '#008cff';
+    titleElem.style.color = '#a48bff';
     titleElem.style.fontSize = '22px';
     titleElem.style.lineHeight = '28px';
-    titleElem.textContent = 'Ambient light for YouTube™\n';
+    titleElem.textContent = `${APP_NAME}\n`;
     elem.appendChild(titleElem);
 
     const textElem = document.createElement('div');
@@ -473,13 +474,14 @@ export const setWarning = (text) => {
 export const setResourceWarning = (url) => {
   setWarning(
     url
-      ? `Failed to load a resource. Reload the webpage to try it again. 
-This can happen after you have updated the extension. 
-
-Or if this happens often, view the error in your browser's DevTools javascript console panel. 
-Tip: Look for errors about these urls: ${url}`
-      : `Failed to load the extension on this webpage because it has been updated, reloaded or uninstalled. 
-Reload the webpage to reload the extension.`,
+      ? t(
+          `A file could not be loaded. Reload the page to try again.\nThis can happen right after Aura Play is updated.\n\nIf it happens often, open your browser's DevTools console and look for errors about: ${url}`,
+          `파일을 불러오지 못했습니다. 페이지를 새로고침해 다시 시도하세요.\nAura Play가 방금 업데이트됐을 때 생길 수 있습니다.\n\n자주 생긴다면 브라우저 개발자 도구의 콘솔에서 다음 주소와 관련된 오류를 찾아 보세요: ${url}`,
+        )
+      : t(
+          'Aura Play stopped on this page because it was updated, reloaded or removed.\nReload the page to start it again.',
+          'Aura Play가 업데이트·새로고침·삭제되어 이 페이지에서 멈췄습니다.\n페이지를 새로고침하면 다시 시작합니다.',
+        ),
   );
 };
 
@@ -497,15 +499,12 @@ export const setStyleProperty = (elem, name, value, priority = '') => {
   elem.style.setProperty(name, value, priority);
 };
 
-export const canvas2DCrashTips = `
+export const canvas2DCrashTips = t(
+  '\n\nReload the page to try again, or restart your browser.\n\nPossible causes:\n- Another app is using all of your graphics card memory.\n- Too many YouTube pages are showing at once. Your graphics card can only draw a limited number of glows at the same time.\n- A setting was changed to a value your graphics card cannot handle. Undo your last change and reload the page, or reset all settings with the reset button at the top right.',
+  '\n\n페이지를 새로고침하거나 브라우저를 다시 시작해 보세요.\n\n이럴 때 생길 수 있습니다:\n- 다른 앱이 그래픽카드 메모리를 모두 쓰고 있습니다.\n- YouTube 페이지를 너무 많이 띄워 놓았습니다. 그래픽카드가 한 번에 그릴 수 있는 빛의 수에는 한계가 있습니다.\n- 그래픽카드가 감당하지 못하는 값으로 설정을 바꿨습니다. 마지막 변경을 되돌리고 새로고침하거나, 오른쪽 위의 초기화 버튼으로 모든 설정을 초기화하세요.',
+);
 
-Reload the webpage to try it again, or restart your browser.
-
-Possible causes:
-- The memory of your GPU is fully used by another application.
-- You have to many YouTube webpages visible at the same time. You GPU can only render a limit amount of ambient lights at the same time.
-- You have changed a setting to a value that is incompatible with your GPU. Undo your last change and refresh the webpage. Or reset all settings with the reset button at the top right.`;
-
-export const canvasWebGLCrashTips = `${canvas2DCrashTips}
-
-Another possible workaround could be to turn off the "Quality" > "WebGL renderer" setting (This is an advanced setting). But if you do so, know that the legacy renderer requires more power.`;
+export const canvasWebGLCrashTips = `${canvas2DCrashTips}${t(
+  '\n\nYou can also try turning off the advanced setting "Quality & performance > WebGL renderer". The older renderer then used needs more power.',
+  '\n\n고급 설정 "품질과 성능 > WebGL 렌더러"를 꺼 보는 방법도 있습니다. 대신 쓰이는 예전 렌더러는 전력을 더 씁니다.',
+)}`;

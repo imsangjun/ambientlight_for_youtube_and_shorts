@@ -1,22 +1,23 @@
 {
-  "name": "youtube-ambientlight",
-  "version": "2.39.1",
-  "description": "This browser extension adds ambient light to the videos you view on YouTube",
+  "name": "aura-play",
+  "version": "1.0.0",
+  "description": "Aura Play: a soft glow around YouTube videos and Shorts",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/WesselKroos/youtube-ambilight.git"
+    "url": "git+https://github.com/imsangjun/ambientlight_for_youtube_and_shorts.git"
   },
-  "author": "Wessel Kroos",
-  "license": "ISC",
+  "author": "imsangjun",
+  "license": "MIT",
   "bugs": {
-    "url": "https://github.com/WesselKroos/youtube-ambilight/issues"
+    "url": "https://github.com/imsangjun/ambientlight_for_youtube_and_shorts/issues"
   },
-  "homepage": "https://github.com/WesselKroos/youtube-ambilight#readme",
+  "homepage": "https://github.com/imsangjun/ambientlight_for_youtube_and_shorts#readme",
   "type": "module",
   "scripts": {
     "build:manifest": "node manifest-copy.js",
     "build:html": "copyfiles -u 1 src/options.html dist",
     "build:images": "copyfiles -u 2 src/images/* dist/images",
+    "build:locales": "copyfiles -u 1 \"src/_locales/**/*\" dist && copyfiles LICENSE dist",
     "build:styles:content": "sass --no-source-map src/styles/content.scss dist/styles/content.css",
     "build:styles:live-chat": "sass --no-source-map src/styles/live-chat.scss dist/styles/live-chat.css",
     "build:styles:options": "copyfiles -u 2 src/styles/options.css dist/styles",
@@ -26,7 +27,7 @@
     "build:scripts:sourcemaps:copy": "node sourcemaps-copy.js",
     "build:scripts:sourcemaps": "run-s build:scripts:sourcemaps:inject build:scripts:sourcemaps:copy",
     "build:scripts": "run-s build:scripts:rollup build:scripts:sourcemaps",
-    "build": "run-s build:styles build:scripts build:manifest build:html build:images",
+    "build": "run-s build:styles build:scripts build:manifest build:html build:images build:locales",
     "build:chromium": "npm run build --chromium",
     "build:firefox": "npm run build --firefox",
     "upload-sourcemaps": "node upload-sourcemaps.js"

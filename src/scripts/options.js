@@ -7,6 +7,23 @@ import {
 } from './libs/utils';
 import SettingsConfig from './libs/settings-config';
 import { on } from './libs/generic';
+import { t, isKorean } from './libs/i18n';
+
+// The settings page is written in English. In Korean each element with a
+// data-ko attribute gets its Korean text (data-ko-html when it holds links).
+if (isKorean) {
+  document.documentElement.lang = 'ko';
+  for (const elem of document.querySelectorAll('[data-ko]')) {
+    elem.textContent = elem.dataset.ko;
+  }
+  for (const elem of document.querySelectorAll('[data-ko-html]')) {
+    elem.innerHTML = elem.dataset.koHtml;
+  }
+  for (const elem of document.querySelectorAll('[data-ko-title]')) {
+    elem.title = elem.dataset.koTitle;
+  }
+  document.title = t(document.title, 'Aura Play 설정');
+}
 
 document.querySelector('#feedbackFormLink').href = getFeedbackFormLink();
 document.querySelector('#privacyPolicyLink').href = getPrivacyPolicyLink();
@@ -72,7 +89,10 @@ for (const input of checkboxInputs) {
       await storage.set('crashOptions', crashOptions);
     } catch {
       alert(
-        'Crash reports options changed to many times. Please wait a few seconds.'
+        t(
+          'The crash report options changed too often. Wait a few seconds.',
+          '오류 보고 설정을 너무 자주 바꿨습니다. 몇 초만 기다려 주세요.'
+        )
       );
       input.checked = !input.checked;
       crashOptions[input.name] = input.checked;
@@ -114,11 +134,11 @@ const importSettings = async (storageName, importJson) => {
     importExportStatusDetails.scrollTo(0, 0);
 
     const jsonString = await importJson();
-    if (!jsonString) throw new Error('No settings found to import');
+    if (!jsonString) throw new Error(t('No settings found to restore', '되살릴 설정이 없습니다'));
 
     let importedObject = JSON.parse(jsonString);
     if (typeof importedObject !== 'object')
-      throw new Error('No settings found to import');
+      throw new Error(t('No settings found to restore', '되살릴 설정이 없습니다'));
 
     // Temporarely import the setting blur as blur2
     // https://github.com/WesselKroos/youtube-ambilight/issues/191#issuecomment-1703792823
@@ -193,18 +213,20 @@ const importSettings = async (storageName, importJson) => {
     }
 
     if (!Object.keys(settings).length)
-      throw new Error('No settings found to import');
+      throw new Error(t('No settings found to restore', '되살릴 설정이 없습니다'));
 
     await storage.set(settings);
 
-    importExportStatus.textContent = `Imported ${
-      Object.keys(settings).length
-    } settings from ${storageName}.
-(Refresh any open YouTube browser tabs to use the new settings.)${
+    const importedCount = Object.keys(settings).length;
+    importExportStatus.textContent = `${t(
+      `Restored ${importedCount} settings from ${storageName}.\n(Reload open YouTube tabs to use them.)`,
+      `${storageName}에서 설정 ${importedCount}개를 되살렸습니다.\n(열려 있는 YouTube 탭을 새로고침하면 적용됩니다.)`
+    )}${
       importWarnings.length
-        ? `\n\nWith ${importWarnings.length} warnings:\n- ${importWarnings.join(
-            '\n- '
-          )}`
+        ? `\n\n${t(
+            `${importWarnings.length} warnings:`,
+            `경고 ${importWarnings.length}개:`
+          )}\n- ${importWarnings.join('\n- ')}`
         : ''
     }`;
     if (importWarnings.length) {
@@ -212,7 +234,10 @@ const importSettings = async (storageName, importJson) => {
     }
     importWarnings = [];
 
-    importExportStatusDetails.textContent = `View imported settings (Click to view)\nNote: The blur setting is internally converted to blur2\n\n${Object.keys(
+    importExportStatusDetails.textContent = `${t(
+      'Restored settings (click to view)\nNote: the blur setting is stored as blur2',
+      '되살린 설정 (눌러서 보기)\n참고: blur 설정은 blur2로 저장됩니다'
+    )}\n\n${Object.keys(
       settings
     )
       .map(
@@ -225,7 +250,10 @@ const importSettings = async (storageName, importJson) => {
   } catch (ex) {
     console.error('Failed to import settings', ex);
     importExportStatus.classList.add('has-error');
-    importExportStatus.textContent = `Failed to import settings: \n${ex?.message}`;
+    importExportStatus.textContent = `${t(
+      'Could not restore settings:',
+      '설정을 되살리지 못했습니다:'
+    )}\n${ex?.message}`;
   }
 };
 const exportSettings = async (storageName, exportJson) => {
@@ -252,7 +280,10 @@ const exportSettings = async (storageName, exportJson) => {
     }
     if (!Object.keys(exportObject).length)
       throw new Error(
-        'Nothing to export. All settings still have their default values.'
+        t(
+          'Nothing to back up: every setting still has its default value.',
+          '백업할 설정이 없습니다. 모든 설정이 기본값입니다.'
+        )
       );
 
     // Temporarely export the setting blur2 as blur
@@ -268,10 +299,15 @@ const exportSettings = async (storageName, exportJson) => {
 
     const jsonString = JSON.stringify(exportObject, null, 2);
     await exportJson(jsonString);
-    importExportStatus.textContent = `Exported ${
-      Object.keys(exportObject).length
-    } settings to ${storageName}`;
-    importExportStatusDetails.textContent = `View exported settings (Click to view)\n\n${Object.keys(
+    const exportedCount = Object.keys(exportObject).length;
+    importExportStatus.textContent = t(
+      `Backed up ${exportedCount} settings to ${storageName}`,
+      `설정 ${exportedCount}개를 ${storageName}에 백업했습니다`
+    );
+    importExportStatusDetails.textContent = `${t(
+      'Backed-up settings (click to view)',
+      '백업한 설정 (눌러서 보기)'
+    )}\n\n${Object.keys(
       exportObject
     )
       .map((key) => `${key}: ${JSON.stringify(exportObject[key])}`)
@@ -279,7 +315,10 @@ const exportSettings = async (storageName, exportJson) => {
   } catch (ex) {
     console.error('Failed to export settings', ex);
     importExportStatus.classList.add('has-error');
-    importExportStatus.textContent = `Failed to export settings: \n${ex?.message}`;
+    importExportStatus.textContent = `${t(
+      'Could not back up settings:',
+      '설정을 백업하지 못했습니다:'
+    )}\n${ex?.message}`;
   }
 };
 
@@ -295,7 +334,10 @@ const onFilePickerClosedPopupWindow = () => {
 chrome.runtime.onMessage.addListener((message) => {
   if (message.type === 'CLOSED_POPUP_WINDOW_ON_FILE_PICKER_CONTINUE') {
     importExportStatus.classList.add('has-error');
-    importExportStatus.textContent = `Failed to import settings: Unable to read the selected file in the options popup in this browser. Please try it again in this options page instead.`;
+    importExportStatus.textContent = t(
+      'Could not restore settings: this browser cannot read files in the small settings window. Try again on this page.',
+      '설정을 되살리지 못했습니다. 이 브라우저는 작은 설정 창에서 파일을 읽지 못합니다. 이 페이지에서 다시 시도하세요.'
+    );
   }
 });
 
@@ -303,7 +345,7 @@ on(importFileInput, 'change', async (e) => {
   const files = e.target.files || importFileInput.files;
   if (!files.length) return;
 
-  await importSettings('a file', async () => {
+  await importSettings(t('a file', '파일'), async () => {
     return await new Promise((resolve, reject) => {
       try {
         const reader = new FileReader();
@@ -326,21 +368,24 @@ on(importFileButton, 'click', () => {
 let exportedSettingsLink;
 const exportFileButton = document.querySelector('#exportFileBtn');
 on(exportFileButton, 'click', async () => {
-  await exportSettings('', (jsonString) => {
+  await exportSettings(t('a file', '파일'), (jsonString) => {
     const blob = new Blob([jsonString], { type: 'text/plain' });
 
     const link = (exportedSettingsLink =
       exportedSettingsLink ?? document.createElement('a'));
     link.setAttribute('href', URL.createObjectURL(blob));
-    link.setAttribute('download', 'ambient-light-for-youtube-settings.json');
+    link.setAttribute('download', 'aura-play-settings.json');
     link.setAttribute(
       'title',
-      'If the automatic download was blocked:\n1. Right click on this link \n2. Click on "Save link as..."'
+      t(
+        'If the download was blocked:\n1. Right-click this link\n2. Choose "Save link as..."',
+        '다운로드가 막혔다면:\n1. 이 링크를 오른쪽 클릭합니다\n2. "다른 이름으로 링크 저장..."을 고릅니다'
+      )
     );
     link.style.display = 'block';
     link.style.marginTop = '0';
     link.style.marginBottom = '4px';
-    link.textContent = 'ambient-light-for-youtube-settings.json';
+    link.textContent = 'aura-play-settings.json';
     importExportStatusDetails.parentElement.insertBefore(
       link,
       importExportStatusDetails
@@ -352,14 +397,14 @@ on(exportFileButton, 'click', async () => {
 
 const importAccountButton = document.querySelector('#importAccountBtn');
 on(importAccountButton, 'click', async () => {
-  await importSettings('cloud storage', async () => {
+  await importSettings(t('your browser account', '브라우저 계정'), async () => {
     return await syncStorage.get('settings');
   });
 });
 
 const exportAccountButton = document.querySelector('#exportAccountBtn');
 on(exportAccountButton, 'click', async () => {
-  await exportSettings('cloud storage', async (jsonString) => {
+  await exportSettings(t('your browser account', '브라우저 계정'), async (jsonString) => {
     await syncStorage.set('settings', jsonString);
     await syncStorage.set('settings-date', new Date().toJSON());
   });
@@ -372,7 +417,10 @@ const updateImportableAccountStatus = async () => {
   const jsonString = await syncStorage.get('settings-date');
   if (jsonString) {
     const settingsDate = new Date(jsonString);
-    importableAccountStatus.textContent = `Last cloud storage export was on: ${settingsDate.toLocaleDateString()} at ${settingsDate.toLocaleTimeString()}`;
+    importableAccountStatus.textContent = t(
+      `Last backed up to your browser account: ${settingsDate.toLocaleDateString()} ${settingsDate.toLocaleTimeString()}`,
+      `브라우저 계정에 마지막으로 백업한 때: ${settingsDate.toLocaleDateString()} ${settingsDate.toLocaleTimeString()}`
+    );
     importAccountButton.disabled = false;
   } else {
     importableAccountStatus.textContent = '';

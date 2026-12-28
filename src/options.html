@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <meta charset="utf-8" />
-  <title>Ambient light for YouTube&trade; settings</title>
+  <title>Aura Play settings</title>
   <link rel="stylesheet" href="styles/options.css">
 </head>
 
@@ -11,84 +11,76 @@
     <header class="brand">
       <img class="brand__logo" src="images/logo.svg" width="36" height="36" alt="" />
       <div class="brand__text">
-        <h1>Ambient light for YouTube&trade;</h1>
-        <p class="brand__sub">Videos and Shorts</p>
+        <h1>Aura Play</h1>
+        <p class="brand__sub" data-ko="YouTube 영상과 Shorts 주변에 번지는 빛">A soft glow around YouTube videos and Shorts</p>
       </div>
     </header>
-    <p>
-      The settings are accessible from video player:<br/><br/>
-      <img src="images/settings-moved-to.png" />
+
+    <h2 data-ko="빛 조절하기">Adjust the glow</h2>
+    <p data-ko="영상을 열고 플레이어 컨트롤에서 YouTube 설정 버튼 옆의 톱니바퀴 버튼(마우스를 올리면 &quot;Aura Play&quot;)을 누르면 모든 설정이 나옵니다.">
+      Open a video and click the gear button next to the player's own settings button (it says "Aura Play" when you point at it) to see every setting.
     </p>
-    
+    <p data-ko="Shorts에서는 공유 버튼 아래의 &quot;Aura&quot; 버튼을 누르세요. 영상 페이지와 같은 설정을 씁니다.">
+      On a Short, click the "Aura" button below the share button. Shorts use the same settings as videos.
+    </p>
+
     <h2>Shorts</h2>
     <ul>
       <li>
         <div class="option">
           <input type="checkbox" id="enableInShorts" name="enableInShorts"/>
-          <label for="enableInShorts">Ambient light in Shorts</label>
+          <label for="enableInShorts" data-ko="Shorts 주변에 빛 번짐 켜기">Glow around Shorts</label>
         </div>
       </li>
     </ul>
-    <p>
-      <i>On a Short, click the "Ambient" button below the share button to change the ambient light. Shorts and the video player share the same settings.</i>
+
+    <h2 data-ko="버튼이 보이지 않나요?">Can't find the button?</h2>
+    <p data-ko="YouTube 페이지를 새로고침해 보세요.">Reload the YouTube page.</p>
+    <p data-ko-html="<i>그래도 보이지 않으면 F12를 눌러 브라우저 콘솔을 열고 오류나 경고가 있는지 확인한 뒤 <a id='feedbackFormLink' href='https://github.com/imsangjun/ambientlight_for_youtube_and_shorts/issues' target='_blank'>문제를 알려 주세요</a>.</i>">
+      <i>Still missing? Press F12 to open your browser's console, look for errors or warnings, and
+      <a id="feedbackFormLink" href="https://github.com/imsangjun/ambientlight_for_youtube_and_shorts/issues" target="_blank">report the problem</a>.</i>
     </p>
 
-    <h2>I see no settings button</h2>
-    <p>
-      Please refresh the webpage in the browser.<br/><br/>
-      <i>If after the refresh the settings button is still not shown you can open your browser's console (Press F12) to search for any errors or warnings and report those by:<br/>
-      <a id="feedbackFormLink" href="https://github.com/imsangjun/ambientlight_for_youtube_and_shorts/issues" target="_blank">creating an issue</a>
-      </i>
-    </p>
-    <h2>Fix performance issues</h2>
-    <p>
-      Follow the <a href="https://github.com/WesselKroos/youtube-ambilight/blob/master/TROUBLESHOOT.md" target="_blank">troubelshoot guide</a> to resolve performance issue
+    <h2 data-ko="느리거나 끊길 때">Slow or choppy?</h2>
+    <p data-ko-html="<a href='https://github.com/imsangjun/ambientlight_for_youtube_and_shorts/blob/main/TROUBLESHOOT.md' target='_blank'>성능 문제 해결 안내</a>를 따라 해 보세요.">
+      Try the steps in the <a href="https://github.com/imsangjun/ambientlight_for_youtube_and_shorts/blob/main/TROUBLESHOOT.md" target="_blank">performance guide</a>.
     </p>
 
-    <h2>Support me</h2>
-    <p>
-      <a class="donate-link" href="https://ko-fi.com/G2G59EK8L" target="_blank" rel="noopener">
-        <img src="images/donate.svg" alt="Support me via a donation" title="Support me via a donation" height="33" />
-      </a>
-    </p>
-
-    <h2>Import / Export settings</h2>
+    <h2 data-ko="설정 백업">Back up settings</h2>
     <div id="importExportStatus" class="import-export-status"></div>
     <div id="importExportStatusDetails" class="import-export-status-details" tabindex="0"></div>
-    <h3>File storage</h3>
+    <h3 data-ko="파일">File</h3>
     <p>
-      <button id="exportFileBtn">Export to file</button>
-      <button id="importFileBtn">Import from file</button>
+      <button id="exportFileBtn" data-ko="파일로 저장">Save to file</button>
+      <button id="importFileBtn" data-ko="파일에서 불러오기">Load from file</button>
       <input hidden name="import-settings-file" type="file" accept=".json"/>
     </p>
-    <h3>Cloud storage (Your browser account)</h3>
+    <h3 data-ko="브라우저 계정">Browser account</h3>
     <p>
-      <button id="exportAccountBtn">Export to cloud</button>
-      <button id="importAccountBtn" disabled>Import from cloud</button>
+      <button id="exportAccountBtn" data-ko="계정에 저장">Save to account</button>
+      <button id="importAccountBtn" data-ko="계정에서 불러오기" disabled>Load from account</button>
     </p>
     <p>
       <div id="importableAccountStatus" class="importable-account-status"></div>
     </p>
 
-    <h2>Crash reports & Privacy</h2>
-    <p id="crashReportsUnavailable" hidden>
-      This version of the extension never sends crash reports, because no crash report address is set up.
-      Nothing about you or the videos you watch is sent anywhere.
+    <h2 data-ko="개인정보">Privacy</h2>
+    <p id="crashReportsUnavailable" hidden data-ko="Aura Play는 오류 보고를 보내지 않습니다. 사용자나 시청한 영상에 관한 정보는 어디에도 전송되지 않습니다.">
+      Aura Play does not send crash reports. Nothing about you or the videos you watch leaves your browser.
     </p>
     <div id="crashReportOptions">
-    <p>
-      A crash report contains only anonymous data and will be deleted after 30 days.
-      However, anonymous data is still your data. That's why you can control what it contains via the settings below.<br/>
+    <p data-ko="오류 보고에는 익명 정보만 담기며 30일 뒤 삭제됩니다. 그래도 내 정보이므로 아래에서 담을 내용을 고를 수 있습니다.">
+      A crash report holds only anonymous data and is deleted after 30 days. It is still your data, so you choose below what it may contain.
     </p>
 
     <div class="warnings-container"></div>
 
-    <h3>A crash report is allowed to contain:</h3>
+    <h3 data-ko="오류 보고에 담을 수 있는 내용">A crash report may contain</h3>
     <ul>
       <li>
         <div class="option">
           <input type="checkbox" name="video"/>
-          <label>The url and video ID being watched at the time of the crash</label>
+          <label data-ko="오류가 났을 때 보던 영상의 주소와 ID">The address and ID of the video you were watching</label>
         </div>
       </li>
       <li>
@@ -96,15 +88,15 @@
           <input type="checkbox" name="technical"/>
           <div class="expandable">
             <div class="expandable__title">
-              <label>Anonymous technical data</label>
-              <button class="expandable__toggle" title="Display the list of technical info">&gt;</button>
+              <label data-ko="익명 기술 정보">Anonymous technical data</label>
+              <button class="expandable__toggle" title="Show what this includes" data-ko-title="포함 내용 보기">&gt;</button>
             </div>
             <ul class="expandable__details">
-              <li>Browser version</li>
-              <li>Operating system version</li>
-              <li>Display capabilities</li>
-              <li>Videoplayer state <i>(Does not contain the video id or title)</i></li>
-              <li>YouTube layout state <i>(Does not contain your YouTube account data)</i></li>
+              <li data-ko="브라우저 버전">Browser version</li>
+              <li data-ko="운영체제 버전">Operating system version</li>
+              <li data-ko="화면 성능">Display capabilities</li>
+              <li data-ko-html="플레이어 상태 <i>(영상 ID나 제목은 없음)</i>">Player state <i>(without the video ID or title)</i></li>
+              <li data-ko-html="YouTube 화면 배치 상태 <i>(YouTube 계정 정보는 없음)</i>">YouTube layout state <i>(without your YouTube account data)</i></li>
             </ul>
           </div>
         </div>
@@ -112,16 +104,21 @@
       <li>
         <div class="option">
           <input type="checkbox" name="crash"/>
-          <label>Ambient light state and error information</label>
+          <label data-ko="Aura Play 상태와 오류 정보">Aura Play state and error details</label>
         </div>
       </li>
     </ul>
-    <p>
-      No crash reports will be sent when all checkboxes are unchecked.
+    <p data-ko="모두 끄면 오류 보고를 보내지 않습니다.">
+      With every box unchecked, no crash reports are sent.
     </p>
     </div>
     <p>
-      <a id="privacyPolicyLink" href="https://github.com/imsangjun/ambientlight_for_youtube_and_shorts/blob/main/PRIVACY-POLICY.md" target="_blank">Privacy policy</a>
+      <a id="privacyPolicyLink" href="https://github.com/imsangjun/ambientlight_for_youtube_and_shorts/blob/main/PRIVACY-POLICY.md" target="_blank" data-ko="개인정보 처리방침">Privacy policy</a>
+    </p>
+
+    <p class="credits" data-ko-html="Aura Play는 Wessel Kroos의 오픈소스 프로젝트 youtube-ambilight(MIT 라이선스)를 바탕으로 만들었습니다. <a href='https://github.com/imsangjun/ambientlight_for_youtube_and_shorts/blob/main/LICENSE' target='_blank'>라이선스</a>">
+      Aura Play is built on youtube-ambilight, an open-source project by Wessel Kroos (MIT License).
+      <a href="https://github.com/imsangjun/ambientlight_for_youtube_and_shorts/blob/main/LICENSE" target="_blank">License</a>
     </p>
   </main>
   <script src="scripts/options.js"></script>

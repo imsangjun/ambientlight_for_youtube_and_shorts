@@ -13,7 +13,7 @@ import SettingsConfig, { prepareSettingsConfigOnce } from './settings-config';
 import { getFeedbackFormLink, getVersion } from './utils';
 import { storage } from './storage';
 import { AmbientlightError } from './errors/ambient-light-error';
-import { createDonateSvg } from './images/donate.svg';
+import { t, APP_NAME } from './i18n';
 import { catchError, setDisplayErrorHandler } from './errors/generic';
 
 export const FRAMESYNC_DECODEDFRAMES = 0;
@@ -41,7 +41,7 @@ export default class Settings {
       await this.getAll();
       if (!this.menuBtnParent?.isConnected) {
         throw new AmbientlightError(
-          'Page was navigated away before the ambient light could load.',
+          'The page changed before Aura Play could load.',
           undefined,
           true,
         );
@@ -81,15 +81,7 @@ export default class Settings {
     const warningTimeout = setTimeout(
       () =>
         setWarning(
-          `It is taking more than 5 seconds to load your previous settings.
-If this is your first warning and it does not disappear, then the extension might have updated. 
-You can reload the webpage to complete the update.
-
-But if this happens frequently, here are some possible causes:
-- Another extension is blocking code execution on this webpage for a long duration.
-  Disable other extensions temporarely to find out which one it is.
-- If your computer is very slow or frequently freezing in other applications as well,
-  there could be a problem with your hardware, likely the memory (DDR).`,
+          t('Your settings are taking more than 5 seconds to load.\nIf this is the first time and it does not go away, Aura Play may have just updated: reload the page to finish the update.\n\nIf it keeps happening:\n- Another extension may be blocking this page for a long time. Turn other extensions off one by one to find it.\n- If your computer is also slow or freezes in other apps, there may be a hardware problem, most likely the memory (RAM).', '설정을 불러오는 데 5초 넘게 걸리고 있습니다.\n처음이고 이 메시지가 사라지지 않으면 Aura Play가 방금 업데이트됐을 수 있습니다. 페이지를 새로고침하면 업데이트가 끝납니다.\n\n자주 생긴다면:\n- 다른 확장 프로그램이 이 페이지를 오래 붙잡고 있을 수 있습니다. 다른 확장을 하나씩 꺼 보며 찾아 보세요.\n- 다른 앱에서도 컴퓨터가 느리거나 자주 멈춘다면 하드웨어, 특히 메모리(RAM)에 문제가 있을 수 있습니다.'),
         ),
       5000,
     );
@@ -171,7 +163,7 @@ But if this happens frequently, here are some possible causes:
       storedSettings = await Settings.getStoredSettingsCached();
     } catch {
       this.setWarning(
-        'Your previous settings cannot be loaded because the extension could have been updated.\nRefresh the page to retry again.',
+        t('Your settings could not be loaded. Aura Play may have been updated.\nReload the page to try again.', '설정을 불러오지 못했습니다. Aura Play가 업데이트됐을 수 있습니다.\n페이지를 새로고침해 다시 시도하세요.'),
       );
     }
 
@@ -264,12 +256,12 @@ But if this happens frequently, here are some possible causes:
     if (this.webGLCrashDate) {
       descriptionText += `${
         disabledText
-          ? '\r\nAnd the WebGL renderer previously failed'
-          : 'Failed to load'
-      } at ${this.webGLCrashDate.toLocaleTimeString()} ${this.webGLCrashDate.toLocaleDateString()}`;
-      descriptionText += `\r\n\r\nCheck the Hardware acceleration and WebGL settings in your browser or click on the link "troubleshoot performance problems" at the top of this menu to troubleshoot this problem.`;
+          ? t('\r\nThe WebGL renderer also failed', '\r\nWebGL 렌더러도 실패했습니다')
+          : t('Failed to load', '불러오지 못했습니다')
+      } (${this.webGLCrashDate.toLocaleTimeString()} ${this.webGLCrashDate.toLocaleDateString()})`;
+      descriptionText += t('\r\n\r\nCheck hardware acceleration and WebGL in your browser settings, or open "Fix performance problems" at the top of this menu.', '\r\n\r\n브라우저 설정에서 하드웨어 가속과 WebGL을 확인하거나, 이 메뉴 맨 위의 "성능 문제 해결"을 열어 보세요.');
       if (!disabledText)
-        descriptionText += `\r\n\r\nNote: You can re-enable this setting to try it again. In case the WebGL renderer fails again the time at which it failed will be updated.`;
+        descriptionText += t('\r\n\r\nYou can turn this setting on again to retry. If the WebGL renderer fails again, the time above is updated.', '\r\n\r\n이 설정을 다시 켜서 재시도할 수 있습니다. WebGL 렌더러가 또 실패하면 위의 시간이 바뀝니다.');
     }
     descriptionElem.textContent = descriptionText;
   };
@@ -282,7 +274,7 @@ But if this happens frequently, here are some possible causes:
     elem.id = 'ytp-id-190';
     elem.tabIndex = 0;
     elem.role = 'region';
-    elem.ariaLabel = 'Ambient light settings menu';
+    elem.ariaLabel = t('Aura Play settings', 'Aura Play 설정');
 
     const panel = document.createElement('div');
     panel.className = 'ytp-panel';
@@ -333,7 +325,7 @@ But if this happens frequently, here are some possible causes:
       const updates = document.createElement('div');
       updates.className = 'ytp-menuitem ytpa-menuitem--updates';
       updates.style.display = 'none';
-      updates.title = 'Click to dismiss';
+      updates.title = t('Click to close', '눌러서 닫기');
       menu.appendChild(updates);
 
       const updatesLabel = document.createElement('div');
@@ -346,7 +338,10 @@ But if this happens frequently, here are some possible causes:
       updatesLabel.appendChild(updatesSpan);
 
       const updatesTitle = document.createElement('b');
-      updatesTitle.textContent = `Changes in version ${version}:`;
+      updatesTitle.textContent = t(
+        `What's new in ${version}:`,
+        `${version} 버전의 새 기능:`,
+      );
       updatesSpan.appendChild(updatesTitle);
 
       const updatesList = document.createElement('ul');
@@ -360,12 +355,10 @@ But if this happens frequently, here are some possible causes:
     };
 
     addUpdatesListItem([
-      `Search results are clickable again`,
-      `Detect vertical bars toggle hotkey changed from 'V' to 'N'`,
-      `Colored YouTube's new 2026 design`,
-      `Restored VR/360-videos support`,
-      `Performance improvements`,
-      `See the changelog for more fixes.`,
+      t('Glow around Shorts', 'Shorts 주변에도 빛이 번집니다'),
+      t('An "Aura" button on Shorts to change the light', 'Shorts의 "Aura" 버튼으로 빛을 바로 조절합니다'),
+      t('Shorts follow your page theme', 'Shorts도 페이지 테마를 따릅니다'),
+      t('Spread changes smoothly, in any amount', '퍼짐을 원하는 만큼 매끄럽게 조절합니다'),
     ]);
 
     const warning = document.createElement('div');
@@ -385,7 +378,7 @@ But if this happens frequently, here are some possible causes:
 
     const warningCloseButton = document.createElement('button');
     warningCloseButton.className = 'ytpa-warning-close-btn';
-    warningCloseButton.title = 'Close warning';
+    warningCloseButton.title = t('Close', '닫기');
     warning.appendChild(warningCloseButton);
 
     const info = document.createElement('div');
@@ -418,14 +411,14 @@ But if this happens frequently, here are some possible causes:
     const troubleshootLink = document.createElement('a');
     troubleshootLink.className = 'ytpa-feedback-link';
     troubleshootLink.href =
-      'https://github.com/WesselKroos/youtube-ambilight/blob/master/TROUBLESHOOT.md';
+      'https://github.com/imsangjun/ambientlight_for_youtube_and_shorts/blob/main/TROUBLESHOOT.md';
     troubleshootLink.target = '_blank';
     troubleshootLink.rel = 'noopener';
     header1Label.appendChild(troubleshootLink);
 
     const troubleshootLinkText = document.createElement('span');
     troubleshootLinkText.className = 'ytpa-feedback-link__text';
-    troubleshootLinkText.textContent = 'Troubleshoot performance problems';
+    troubleshootLinkText.textContent = t('Fix performance problems', '성능 문제 해결');
     troubleshootLink.appendChild(troubleshootLinkText);
 
     const toolbar = document.createElement('div');
@@ -439,15 +432,13 @@ But if this happens frequently, here are some possible causes:
 
     const importTooltip = document.createElement('span');
     importTooltip.className = 'ytpa-export-import-settings-btn__tooltip';
-    importTooltip.textContent = `How to export or import settings: 
-1. Click on the extension icon to open the option. 
-2. Scroll down to "Import / Export settings"`;
+    importTooltip.textContent = t('To back up or restore your settings:\n1. Click the Aura Play icon in the toolbar.\n2. Go to "Back up settings".', '설정을 백업하거나 되살리려면:\n1. 툴바의 Aura Play 아이콘을 누릅니다.\n2. "설정 백업"으로 갑니다.');
     importBtn.appendChild(importTooltip);
 
     const resetBtn = document.createElement('button');
     resetBtn.className = 'ytpa-reset-settings-btn';
     resetBtn.type = 'button';
-    resetBtn.title = 'Reset all settings';
+    resetBtn.title = t('Reset all settings', '모든 설정 초기화');
     toolbar.appendChild(resetBtn);
 
     const header2 = document.createElement('div');
@@ -472,20 +463,9 @@ But if this happens frequently, here are some possible causes:
 
     const feedbackLinkText = document.createElement('span');
     feedbackLinkText.className = 'ytpa-feedback-link__text';
-    feedbackLinkText.textContent = 'Give feedback or a rating';
+    feedbackLinkText.textContent = t('Send feedback', '의견 보내기');
     feedbackLink.appendChild(feedbackLinkText);
 
-    const donateLink = document.createElement('a');
-    donateLink.className = 'ytpa-donate-link';
-    donateLink.title = 'Support me via a donation';
-    donateLink.href = 'https://ko-fi.com/G2G59EK8L';
-    donateLink.target = '_blank';
-    donateLink.rel = 'noopener';
-    header2Content.appendChild(donateLink);
-
-    const donateLinkImage = createDonateSvg(23);
-    donateLinkImage.classList.add('ytpa-donate-link__image');
-    donateLink.appendChild(donateLinkImage);
 
     let sectionContent;
 
@@ -510,7 +490,7 @@ But if this happens frequently, here are some possible causes:
         labelKey.contentEditable = true;
         labelKey.className = 'ytpa-menuitem-key';
         labelKey.title =
-          'Click here and press a key to change the hotkey\n(Or to disable this hotkey press the backspace, delete or escape key)';
+          t('Click here, then press a key to set the shortcut\n(Backspace, Delete or Esc turns the shortcut off)', '여기를 누른 뒤 키를 눌러 단축키를 정하세요\n(Backspace, Delete, Esc를 누르면 단축키가 꺼집니다)');
         labelKey.textContent = setting.key;
         labelElems.push(labelKey);
 
@@ -526,7 +506,7 @@ But if this happens frequently, here are some possible causes:
           questionMark.href = setting.questionMark.href;
           questionMark.target = '_blank';
           questionMark.rel = 'noopener';
-          questionMark.title = 'Click for more information';
+          questionMark.title = t('Click to learn more', '눌러서 자세히 보기');
         } else {
           questionMark.href = '#';
           questionMark.addEventListener('click', (e) => {
@@ -598,9 +578,9 @@ But if this happens frequently, here are some possible causes:
         checkbox.ariaChecked = value ? 'true' : 'false';
         if (setting.disabled) {
           checkbox.ariaDisabled = 'true';
-          checkbox.title = 'This setting is unavailable';
+          checkbox.title = t('This setting is not available', '이 설정은 쓸 수 없습니다');
         } else {
-          checkbox.title = 'Right click to reset';
+          checkbox.title = t('Right-click to reset', '오른쪽 클릭으로 초기화');
           checkbox.tabIndex = '0';
         }
         sectionContent.appendChild(checkbox);
@@ -669,7 +649,7 @@ But if this happens frequently, here are some possible causes:
           setting.snapPoints ? 'ytp-menuitem-range--has-snap-points' : ''
         }`;
         range.setAttribute('rowspan', '2');
-        range.title = 'Right click to reset';
+        range.title = t('Right-click to reset', '오른쪽 클릭으로 초기화');
         wrapper.appendChild(range);
 
         const input = document.createElement('input');
@@ -702,7 +682,10 @@ But if this happens frequently, here are some possible causes:
             option.className = `setting-range-datalist__label ${
               flip ? 'setting-range-datalist__label--flip' : ''
             }`;
-            option.title = `Set to ${hiddenLabel || label}`;
+            option.title = t(
+              `Set to ${hiddenLabel || label}`,
+              `${hiddenLabel || label}(으)로 설정`,
+            );
             option.style.marginLeft = `${
               (value + -setting.min) * (100 / (setting.max - setting.min))
             }%`;
@@ -749,13 +732,13 @@ But if this happens frequently, here are some possible causes:
     this.settingsMenuBtnTooltipText.className = 'ytp-tooltip-bottom-text';
     this.settingsMenuBtnTooltipText.appendChild(
       document.createTextNode(
-        `Ambient light ${this.enabled ? '& ' : ''}menu loading is paused.`,
+        t('Aura Play is waiting to start.', 'Aura Play가 시작을 기다리고 있습니다.'),
       ),
     );
     this.settingsMenuBtnTooltipText.appendChild(document.createElement('br'));
     this.settingsMenuBtnTooltipText.appendChild(
       document.createTextNode(
-        'Waiting for the video and page to be loaded first...',
+        t('It starts once the video and page have loaded...', '영상과 페이지를 다 불러오면 시작합니다...'),
       ),
     );
     settingsMenuBtnTooltipTextWrapper.prepend(this.settingsMenuBtnTooltipText);
@@ -800,7 +783,7 @@ But if this happens frequently, here are some possible causes:
     on(resetSettingsBtnElem, 'click', async () => {
       if (
         !confirm(
-          'Are you sure you want to reset ALL the settings and reload the watch page?',
+          t('Reset ALL Aura Play settings and reload this page?', 'Aura Play 설정을 모두 초기화하고 이 페이지를 새로고침할까요?'),
         )
       )
         return;
@@ -1633,9 +1616,9 @@ But if this happens frequently, here are some possible causes:
     const value = this[setting.name];
     if (setting.name === 'frameSync') {
       return {
-        [FRAMESYNC_DECODEDFRAMES]: 'Decoded framerate',
-        [FRAMESYNC_DISPLAYFRAMES]: 'Display framerate',
-        [FRAMESYNC_VIDEOFRAMES]: 'Video framerate',
+        [FRAMESYNC_DECODEDFRAMES]: t('Decoded frames', '디코딩 프레임'),
+        [FRAMESYNC_DISPLAYFRAMES]: t('Display frames', '디스플레이 프레임'),
+        [FRAMESYNC_VIDEOFRAMES]: t('Video frames', '영상 프레임'),
       }[value];
     }
     if (setting.name === 'debandingBlendMode') {
@@ -1646,11 +1629,11 @@ But if this happens frequently, here are some possible causes:
     }
     if (setting.name === 'barSizeDetectionAverageHistorySize') {
       return this.barSizeDetectionAverageHistorySize == 1
-        ? `1 frame`
-        : `${value} frames`;
+        ? t('1 frame', '1프레임')
+        : t(`${value} frames`, `${value}프레임`);
     }
     if (setting.name === 'framerateLimit') {
-      return this.framerateLimit == 0 ? 'max fps' : `${value} fps`;
+      return this.framerateLimit == 0 ? t('no limit', '제한 없음') : `${value} fps`;
     }
     if (setting.name === 'frameFading') {
       return this.frameFadingValueToDuration(value);
@@ -1792,7 +1775,7 @@ But if this happens frequently, here are some possible causes:
     if (!this.menuBtn.classList.contains('is-loading')) return;
 
     this.menuBtn.classList.remove('is-loading');
-    this.settingsMenuBtnTooltipText.textContent = 'Ambient light settings';
+    this.settingsMenuBtnTooltipText.textContent = APP_NAME;
 
     this.showUpdatesMessage();
   };
@@ -1801,9 +1784,15 @@ But if this happens frequently, here are some possible causes:
     const message = ex?.message ?? typeof ex;
     if (this.menuBtn?.classList?.contains?.('is-loading')) {
       this.menuBtn.classList.add('has-warning');
-      this.settingsMenuBtnTooltipText.textContent = `Ambient light failed to load:\n${message}`;
+      this.settingsMenuBtnTooltipText.textContent = t(
+        `Aura Play could not load:\n${message}`,
+        `Aura Play를 불러오지 못했습니다:\n${message}`,
+      );
     } else {
-      this.setWarning(`An error occured:\n${message}`, true);
+      this.setWarning(
+        t(`Something went wrong:\n${message}`, `문제가 생겼습니다:\n${message}`),
+        true,
+      );
     }
   };
 
@@ -1955,7 +1944,10 @@ But if this happens frequently, here are some possible causes:
         valueElem.classList.add('is-controlled-by-setting');
         valueElem.setAttribute(
           'title',
-          `Controlled by the "${controlledByLabel}" setting.\nManually adjusting this setting will turn off "${controlledByLabel}"`,
+          t(
+            `Set by "${controlledByLabel}".\nChanging it by hand turns "${controlledByLabel}" off.`,
+            `"${controlledByLabel}" 설정이 정한 값입니다.\n직접 바꾸면 "${controlledByLabel}"이(가) 꺼집니다.`,
+          ),
         );
       } else {
         valueElem.classList.remove('is-controlled-by-setting');
@@ -2175,14 +2167,14 @@ But if this happens frequently, here are some possible causes:
     } catch (ex) {
       if (ex.message.includes('QuotaExceededError')) {
         this.setWarning(
-          'The changes could not be saved because the settings have changed too often.\nWait a few seconds...',
+          t('Your change was not saved because settings changed too often.\nWait a few seconds...', '설정을 너무 자주 바꿔서 저장하지 못했습니다.\n몇 초만 기다려 주세요...'),
         );
         return;
       }
 
       if (ex.message === 'uninstalled') {
         this.setWarning(
-          'The changes could not be saved because the extension has been updated.\nRefresh the webpage to load the updated extension.',
+          t('Your change was not saved because Aura Play was updated.\nReload the page to use the new version.', 'Aura Play가 업데이트돼서 저장하지 못했습니다.\n페이지를 새로고침하면 새 버전이 적용됩니다.'),
         );
         return;
       }
@@ -2259,10 +2251,10 @@ But if this happens frequently, here are some possible causes:
     if (this.energySaver) {
       if (this.ambientlight.averageVideoFramesDifference < 0.002) {
         message =
-          'Detected a still image as video\nThe framerate has been limited to: 0.2 fps\n\nLimited by the advanced setting:\nQuality > Save energy on static videos';
+          t('This video is a still picture\nFrame rate lowered to 0.2 fps\n\nSet by the advanced setting:\nQuality & performance > Save power on still videos', '정지된 화면인 영상입니다\n프레임 속도를 0.2fps로 낮췄습니다\n\n고급 설정에서 정한 값:\n품질과 성능 > 정지된 영상에서 전력 절약');
       } else if (this.ambientlight.averageVideoFramesDifference < 0.0175) {
         message =
-          'Detected only small movements in the video\nThe framerate has been limited to: 1 fps\n\nLimited by the advanced setting:\nQuality > Save energy on static videos';
+          t('This video barely moves\nFrame rate lowered to 1 fps\n\nSet by the advanced setting:\nQuality & performance > Save power on still videos', '움직임이 아주 적은 영상입니다\n프레임 속도를 1fps로 낮췄습니다\n\n고급 설정에서 정한 값:\n품질과 성능 > 정지된 영상에서 전력 절약');
       }
     }
 
@@ -2289,7 +2281,7 @@ But if this happens frequently, here are some possible causes:
       this.updateItemElem.style.display = '';
       this.menuBtn.classList.toggle('has-updates', true);
       this.menuBtn.title =
-        "Ambient light has been updated with new settings\nClick to see what's new";
+        t('Aura Play was updated\nClick to see what\'s new', 'Aura Play가 업데이트됐습니다\n눌러서 새 기능 보기');
       this.showingUpdatesMessage = true;
     } catch (ex) {
       catchError(ex);

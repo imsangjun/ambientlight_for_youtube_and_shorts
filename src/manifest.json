@@ -1,10 +1,12 @@
 {
   "manifest_version": 3,
-  "name": "Ambient light for YouTube™ + Shorts",
-  "description": "Immerse yourself in YouTube™ videos and Shorts with ambient light!",
+  "name": "__MSG_appName__",
+  "short_name": "Aura Play",
+  "description": "__MSG_appDescription__",
+  "default_locale": "en",
   "version": "0.0.0",
   "homepage_url": "https://github.com/imsangjun/ambientlight_for_youtube_and_shorts",
-  "author": "imsangjun, based on Ambient light for YouTube™ by Wessel Kroos",
+  "author": "imsangjun",
   "icons": {
     "16": "images/icon-16.png",
     "32": "images/icon-32.png",
@@ -14,7 +16,7 @@
   "browser_specific_settings": {
     "gecko": {
       "strict_min_version": "128.0",
-      "id": "{60493d8c-aec8-448e-a247-5d2cfa047d69}"
+      "id": "{9a72ccba-1a06-47b7-acda-724b22a6c0ff}"
     }
   },
   "action": {

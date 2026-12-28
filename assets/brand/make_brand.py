@@ -146,8 +146,8 @@ def banner(w, h, icon_px, title, subtitle, title_px, sub_px, radius, centered=Fa
     return out.resize((w, h), Image.LANCZOS)
 
 
-save(banner(1280, 320, 160, "Ambient light for YouTube\u2122 + Shorts",
-            "Soft light that follows the colors of every video and Short", 50, 26, 28),
+save(banner(1280, 320, 160, "Aura Play",
+            "A soft glow around YouTube videos and Shorts", 64, 28, 28),
      "assets", "brand", "heading.png")
-promo = banner(440, 280, 104, "Ambient light", "for YouTube\u2122 videos and Shorts", 30, 16, 0, centered=True)
+promo = banner(440, 280, 104, "Aura Play", "A soft glow around videos and Shorts", 32, 16, 0, centered=True)
 save(promo.convert("RGB"), "assets", "brand", "promo-440x280.png")
