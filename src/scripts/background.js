@@ -1,5 +1,5 @@
 import SentryReporter from './libs/errors/sentry-reporter';
-import { getBrowser, getFeedbackFormLink } from './libs/utils';
+import { getBrowser } from './libs/utils';
 
 chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
   if (message.type === 'error') {
@@ -31,8 +31,10 @@ chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
 chrome.runtime.onInstalled.addListener(function (details) {
   if (details.reason !== 'install' && details.reason !== 'update') return;
 
+  // No page is opened after the extension is removed.
+  // (An empty url also removes the feedback form that older versions opened)
   if (chrome.runtime.setUninstallURL) {
-    chrome.runtime.setUninstallURL(getFeedbackFormLink());
+    chrome.runtime.setUninstallURL('');
   }
 
   if (details.reason === 'install' && getBrowser() === 'Firefox') {

@@ -100,8 +100,9 @@ The manifest has no `host_permissions` entry: the content scripts only declare m
 | Website content | No | No | Video frames are only read on the device to draw the light | No |
 
 Notes for the disclosure form:
-- Crash reports: the code can send crash reports to Sentry.io, but this fork is built without a crash report address (`SENTRY_DSN` is empty in `.env`), so nothing is sent. If an address is ever configured, crash reports (url and video ID, browser and display information) must be disclosed here and in the privacy policy first.
+- Crash reports: the code can send crash reports to Sentry.io, but this fork is built without a crash report address (`SENTRY_DSN` is empty in `.env`), so nothing is sent. The settings page then hides the crash report options and says that no crash reports are sent. If an address is ever configured, crash reports (url and video ID, browser and display information) must be disclosed here and in the privacy policy first.
 - The only network request is to YouTube itself, to load the preview thumbnails of the current video for still image detection.
+- "Export to cloud" on the settings page saves the ambient light settings in the browser account (Chrome sync storage). This only happens when the user clicks the button, and contains only the extension's own settings. It is described in the privacy policy.
 
 ### Data Use Certification
 - [x] Data is NOT sold to third parties
@@ -149,7 +150,6 @@ Before the first upload, choose a version number. 2.39.1 is the same as the orig
 
 ### Known Issues / Limitations
 
-- The options page still describes crash reports, but this fork never sends them.
 - If the original "Ambient light for YouTube™" extension is installed and enabled too, both draw an ambient light on video pages. Users should turn one of them off.
 - `browser_specific_settings.gecko.id` is the original extension's Firefox id. Change it before publishing on Firefox.
 

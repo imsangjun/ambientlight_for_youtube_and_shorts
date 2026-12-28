@@ -23,7 +23,7 @@ export const FRAMESYNC_VIDEOFRAMES = 2;
 export const DEBANDING_BLEND_MODE_LCD = 0;
 export const DEBANDING_BLEND_MODE_OLED = 1;
 
-const feedbackFormLink = getFeedbackFormLink(); // 'https://docs.google.com/forms/d/e/1FAIpQLSe5lenJCbDFgJKwYuK_7U_s5wN3D78CEP5LYf2lghWwoE9IyA/viewform'
+const feedbackFormLink = getFeedbackFormLink(); // A new issue in this fork's repository
 const version = getVersion();
 
 const getSettingQuerySelector = (name) =>

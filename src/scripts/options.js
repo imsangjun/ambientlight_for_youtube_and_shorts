@@ -1,11 +1,21 @@
 import { defaultCrashOptions, storage } from './libs/storage';
 import { syncStorage } from './libs/sync-storage';
-import { getFeedbackFormLink, getPrivacyPolicyLink } from './libs/utils';
+import {
+  crashReportsAvailable,
+  getFeedbackFormLink,
+  getPrivacyPolicyLink,
+} from './libs/utils';
 import SettingsConfig from './libs/settings-config';
 import { on } from './libs/generic';
 
 document.querySelector('#feedbackFormLink').href = getFeedbackFormLink();
 document.querySelector('#privacyPolicyLink').href = getPrivacyPolicyLink();
+
+// Without a crash report address the crash report options do nothing
+if (!crashReportsAvailable()) {
+  document.querySelector('#crashReportOptions').hidden = true;
+  document.querySelector('#crashReportsUnavailable').hidden = false;
+}
 
 let crashOptions;
 

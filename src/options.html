@@ -24,16 +24,14 @@
       </li>
     </ul>
     <p>
-      <i>Shorts have no settings button. They use the blur, spread, brightness, contrast, saturation, framerate limit and appearance (theme) of the settings in the video player.</i>
+      <i>On a Short, click the "Ambient" button below the share button to change the ambient light. Shorts and the video player share the same settings.</i>
     </p>
 
     <h2>I see no settings button</h2>
     <p>
       Please refresh the webpage in the browser.<br/><br/>
       <i>If after the refresh the settings button is still not shown you can open your browser's console (Press F12) to search for any errors or warnings and report those by:<br/>
-      <a href="https://github.com/WesselKroos/youtube-ambilight/issues" target="_blank">creating an issue</a>
-      or 
-      <a id="feedbackFormLink" href="https://docs.google.com/forms/d/1OU7e3fOXk2NJSppCj4hrAE0lUgi8utccdooX1rUnycU" target="_blank">filling out the feedback form</a>
+      <a id="feedbackFormLink" href="https://github.com/imsangjun/ambientlight_for_youtube_and_shorts/issues" target="_blank">creating an issue</a>
       </i>
     </p>
     <h2>Fix performance issues</h2>
@@ -67,6 +65,11 @@
     </p>
 
     <h2>Crash reports & Privacy</h2>
+    <p id="crashReportsUnavailable" hidden>
+      This version of the extension never sends crash reports, because no crash report address is set up.
+      Nothing about you or the videos you watch is sent anywhere.
+    </p>
+    <div id="crashReportOptions">
     <p>
       A crash report contains only anonymous data and will be deleted after 30 days.
       However, anonymous data is still your data. That's why you can control what it contains via the settings below.<br/>
@@ -108,8 +111,11 @@
       </li>
     </ul>
     <p>
-      No crash reports will be sent when all checkboxes are unchecked.<br/>
-      <a id="privacyPolicyLink" href="#" target="_blank">Our privacy policy</a>
+      No crash reports will be sent when all checkboxes are unchecked.
+    </p>
+    </div>
+    <p>
+      <a id="privacyPolicyLink" href="https://github.com/imsangjun/ambientlight_for_youtube_and_shorts/blob/main/PRIVACY-POLICY.md" target="_blank">Privacy policy</a>
     </p>
   </main>
   <script src="scripts/options.js"></script>

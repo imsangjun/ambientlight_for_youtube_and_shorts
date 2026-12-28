@@ -75,24 +75,31 @@ export const getVersion = () => {
   }
 };
 
+// This fork's own repository. Feedback and the privacy policy of this fork
+// are kept there instead of with the original extension
+export const repositoryUrl =
+  'https://github.com/imsangjun/ambientlight_for_youtube_and_shorts';
+
+// Opens a new issue with the versions already filled in
 export const getFeedbackFormLink = () => {
-  const version = getVersion() || '';
-  const os = getOS() || '';
-  const browser = getBrowser() || '';
-  const browserVersion = getBrowserVersion();
-  return `https://docs.google.com/forms/d/e/1FAIpQLSe5lenJCbDFgJKwYuK_7U_s5wN3D78CEP5LYf2lghWwoE9IyA/viewform?usp=pp_url&entry.1590539866=${version}&entry.1676661118=${os}&entry.964326861=${browser}&entry.908541589=${browserVersion}`;
+  const body = [
+    '',
+    '',
+    '---',
+    `Extension version: ${getVersion() || ''}`,
+    `Operating system: ${getOS() || ''}`,
+    `Browser: ${getBrowser() || ''} ${getBrowserVersion() || ''}`,
+  ].join('\n');
+  return `${repositoryUrl}/issues/new?body=${encodeURIComponent(body)}`;
 };
 
-const privacyPolicyLinks = {
-  Firefox:
-    'https://addons.mozilla.org/firefox/addon/youtube-ambientlight/privacy/',
-};
-export const getPrivacyPolicyLink = () => {
-  const browser = getBrowser();
-  return (
-    privacyPolicyLinks[browser] ||
-    'https://github.com/WesselKroos/youtube-ambilight#privacy--security'
-  );
+export const getPrivacyPolicyLink = () =>
+  `${repositoryUrl}/blob/main/PRIVACY-POLICY.md`;
+
+// Crash reports can only be sent when the build has a crash report address
+export const crashReportsAvailable = () => {
+  const dsn = globalThis.SENTRY_DSN;
+  return !!dsn && dsn !== 'undefined';
 };
 
 export const isStorageIOError = (ex) =>
